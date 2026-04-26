@@ -44,7 +44,6 @@ const portfolioItems = [
   {
     id: 1,
     title: "Raiser's Edge NXT - Fundraising Essentials",
-    category: "Customer Education",
     type: "course", 
     source: "https://en.wikipedia.org/wiki/Instructional_design", 
     thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Thumbnail+Coming+Soon",
@@ -53,7 +52,6 @@ const portfolioItems = [
   {
     id: 2,
     title: "Compliance Training 2025",
-    category: "Corporate eLearning",
     type: "video",
     source: "https://www.youtube.com/embed/ScMzIvxBSi4", 
     thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Thumbnail+Coming+Soon",
@@ -62,7 +60,6 @@ const portfolioItems = [
   {
     id: 3,
     title: "Leadership Soft Skills Scenario",
-    category: "Scenario-Based Learning",
     type: "image",
     source: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80",
     thumbnail: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
@@ -71,7 +68,6 @@ const portfolioItems = [
   {
     id: 4,
     title: "Microlearning: LMS Navigation",
-    category: "System Training",
     type: "course",
     source: "https://en.wikipedia.org/wiki/Learning_management_system", 
     thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Thumbnail+Coming+Soon",
@@ -475,9 +471,6 @@ export default function App() {
             <div className="flex justify-between items-center p-6 border-b border-slate-800 bg-slate-900/50 backdrop-blur-sm">
               <div>
                 <h3 className="font-extrabold text-white text-xl">{selectedItem.title}</h3>
-                <p className="text-xs font-bold mt-1 uppercase tracking-widest text-indigo-400">
-                  {selectedItem.category}
-                </p>
               </div>
               <button 
                 onClick={closeModal}
