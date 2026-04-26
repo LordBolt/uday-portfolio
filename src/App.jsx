@@ -308,10 +308,10 @@ export default function App() {
             ========================================== */}
         <section id="projects" className="py-24 w-full">
           <FadeInSection delay={0}>
-            <div className="max-w-6xl mx-auto px-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div>
-                <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">Featured Projects</h2>
-                <p className="text-slate-400 max-w-2xl text-lg font-medium">A curated selection of interactive modules, videos, and design architecture.</p>
+            <div className="max-w-6xl w-full mx-auto px-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="text-left w-full">
+                <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight text-left">Featured Projects</h2>
+                <p className="text-slate-400 max-w-2xl text-lg font-medium text-left">A curated selection of interactive modules, videos, and design architecture.</p>
               </div>
               
               {/* Navigation Arrows */}
