@@ -105,7 +105,7 @@ const skills = [
     gradient: "from-violet-500/10 to-fuchsia-500/5",
     dotColor: "bg-violet-400 text-violet-400",
     borderGlow: "group-hover:border-violet-500/40",
-    items: ["Adobe After Effects", "Adobe Premiere Pro", "Adobe Audition", "Photoshop & Illustrator", "Canva"]
+    items: ["Adobe After Effects", "Adobe Premiere Pro", "Adobe Audition", "Adobe Photoshop", "Adobe Illustrator", "Canva"]
   },
   {
     category: "AI Content Dev",
@@ -434,7 +434,7 @@ export default function App() {
                           <div className={`w-1.5 h-1.5 rounded-full ${skill.dotColor} shadow-[0_0_8px_currentColor] opacity-80 shrink-0 mt-2`}></div>
                           
                           {/* Sub-item text */}
-                          <span className="text-slate-400 text-[15px] leading-snug font-medium group-hover:text-slate-200 transition-colors">
+                          <span className="text-left text-slate-400 text-[15px] leading-snug font-medium group-hover:text-slate-200 transition-colors">
                             {item}
                           </span>
                         </li>
