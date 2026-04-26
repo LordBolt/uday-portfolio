@@ -47,7 +47,7 @@ const portfolioItems = [
     category: "Customer Education",
     type: "course", 
     source: "https://en.wikipedia.org/wiki/Instructional_design", 
-    thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Coming+Soon",
     description: "An interactive eLearning module designed to teach nonprofit professionals the core fundraising workflows through guided, realistic scenarios."
   },
   {
@@ -56,7 +56,7 @@ const portfolioItems = [
     category: "Corporate eLearning",
     type: "video",
     source: "https://www.youtube.com/embed/ScMzIvxBSi4", 
-    thumbnail: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Coming+Soon",
     description: "A motion-graphics driven video explaining the updated compliance rules, translating heavy legal text into digestible visual animations."
   },
   {
@@ -74,7 +74,7 @@ const portfolioItems = [
     category: "System Training",
     type: "course",
     source: "https://en.wikipedia.org/wiki/Learning_management_system", 
-    thumbnail: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Coming+Soon",
     description: "A quick, bite-sized software simulation built to onboard new employees, reducing time-to-proficiency on new platform rollouts."
   }
 ];
