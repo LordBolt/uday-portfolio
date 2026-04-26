@@ -1,16 +1,20 @@
-# React + Vite
+# Uday's Portfolio - Instructional Design & eLearning Development
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, high-performance portfolio built to showcase interactive eLearning modules, instructional design architecture, and multimedia training assets.
 
-Currently, two official plugins are available:
+## 🚀 Live Site
+**[View the Live Portfolio Here](https://uday-portfolio-lime.vercel.app/)** *(Update this link if you changed your Vercel domain!)*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🏗️ Technical Architecture
 
-## React Compiler
+This portfolio is built with a focus on speed, user experience, and scalable media delivery. It utilizes a **Decoupled Architecture** to handle heavy eLearning exports without sacrificing load times:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Frontend Application (This Repository):** A lightweight, lightning-fast React application that handles the UI, glassmorphic animations, and routing. Deployed via Vercel for edge-network delivery.
+* **Media Storage (Secondary Repository):** Heavy SCORM/Web exports (Articulate Storyline, Rise) and video files are hosted in a separate GitHub Pages storage bucket. The frontend application fetches these interactive files via secure `iframes` only when requested by the user.
 
-## Expanding the ESLint configuration
+## 💻 Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* **Framework:** React + Vite
+* **Styling:** Tailwind CSS (Custom Dark/Glassmorphism theme)
+* **Icons:** Lucide React
+* **Deployment & CI/CD:** Vercel (Continuous Deployment via GitHub)
