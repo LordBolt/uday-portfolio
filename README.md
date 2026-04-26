@@ -3,7 +3,7 @@
 A modern, high-performance portfolio built to showcase interactive eLearning modules, instructional design architecture, and multimedia training assets.
 
 ## 🚀 Live Site
-**[View the Live Portfolio Here](https://uday-portfolio-lime.vercel.app/)** *(Update this link if you changed your Vercel domain!)*
+**[View the Live Portfolio Here](https://udaypatel-portfolio.vercel.app/)**
 
 ## 🏗️ Technical Architecture
 
