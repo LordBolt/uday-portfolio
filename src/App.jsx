@@ -274,7 +274,7 @@ export default function App() {
                   Explore Projects <ArrowRight size={18} />
                 </button>
                 <a 
-                  href="https://www.linkedin.com/in/uday-patel" 
+                  href="https://www.linkedin.com/in/udaypatel2790" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="p-3.5 bg-slate-900/50 text-slate-300 border border-slate-700 rounded-full hover:bg-slate-800 hover:text-white hover:border-slate-500 transition-all flex items-center justify-center group"
