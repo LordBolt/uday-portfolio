@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Image as ImageIcon, BookOpen, X, Download, ExternalLink, Heart, ArrowRight, ChevronLeft, ChevronRight, PenTool, MonitorPlay, Palette, Sparkles, Mail } from 'lucide-react';
+import { Play, Image as ImageIcon, BookOpen, X, Download, ExternalLink, Heart, ArrowRight, ChevronLeft, ChevronRight, PenTool, MonitorPlay, Palette, Sparkles, Mail, FileText } from 'lucide-react';
 
 // ==========================================
 // 🛠️ ANIMATION COMPONENT 
@@ -369,6 +369,7 @@ export default function App() {
                       {item.type === 'course' && <><BookOpen size={12} className="text-indigo-400" /> Course</>}
                       {item.type === 'video' && <><Play size={12} className="text-violet-400" /> Video</>}
                       {item.type === 'image' && <><ImageIcon size={12} className="text-emerald-400" /> Graphic</>}
+                      {item.type === 'document' && <><FileText size={12} className="text-pink-400" /> Document</>}
                     </div>
                   </div>
                   
@@ -487,7 +488,8 @@ export default function App() {
             </div>
 
             <div className="flex-1 bg-[#030712] overflow-hidden flex items-center justify-center relative">
-              {(selectedItem.type === 'course' || selectedItem.type === 'video') && (
+              {/* ✨ CHANGED: Added 'document' to this condition so PDFs load in the iframe ✨ */}
+              {(selectedItem.type === 'course' || selectedItem.type === 'video' || selectedItem.type === 'document') && (
                 <iframe 
                   src={selectedItem.source} 
                   className="w-full h-full border-0 absolute inset-0"
@@ -506,7 +508,8 @@ export default function App() {
               )}
             </div>
             
-            {selectedItem.type === 'course' && (
+            {/* ✨ CHANGED: Added 'document' so users can open PDFs in a full screen tab ✨ */}
+            {(selectedItem.type === 'course' || selectedItem.type === 'document') && (
                <div className="p-5 bg-slate-900 border-t border-slate-800 text-center">
                  <a 
                    href={selectedItem.source} 
@@ -514,7 +517,7 @@ export default function App() {
                    rel="noopener noreferrer"
                    className="inline-flex items-center gap-2 text-sm text-white hover:text-indigo-300 font-bold transition-colors uppercase tracking-wider"
                  >
-                   Open course in full screen <ExternalLink size={16} />
+                   Open {selectedItem.type === 'course' ? 'course' : 'document'} in full screen <ExternalLink size={16} />
                  </a>
                </div>
             )}
