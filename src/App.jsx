@@ -59,6 +59,14 @@ const portfolioItems = [
   },
   {
     id: 3,
+    title: "Video Editing",
+    type: "video",
+    source: "https://lordbolt.github.io/course-storage/Mix.mp4", 
+    thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Thumbnail+Coming+Soon",
+    description: "Description Coming Soon"
+  },
+  {
+    id: 4,
     title: "5 Ways to Manage Distractions",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/5_Ways_to_Manage_Distractions/story.html",
@@ -66,7 +74,15 @@ const portfolioItems = [
     description: "Description Coming Soon"
   },
   {
-    id: 4,
+    id: 5,
+    title: "Learning Styles",
+    type: "course",
+    source: "https://lordbolt.github.io/course-storage/Learning_Styles/story.html",
+    thumbnail: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    description: "Description Coming Soon"
+  },
+  {
+    id: 6,
     title: "Excel Cheat Sheet",
     type: "document",
     source: "https://lordbolt.github.io/course-storage/Excel_Cheat_Sheet.pdf", 
