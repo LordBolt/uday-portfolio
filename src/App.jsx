@@ -43,35 +43,35 @@ const FadeInSection = ({ children, delay = 0, className = "" }) => {
 const portfolioItems = [
   {
     id: 1,
-    title: "Raiser's Edge NXT - Fundraising Essentials",
+    title: "A Game in Storyline",
     type: "course", 
-    source: "https://en.wikipedia.org/wiki/Instructional_design", 
+    source: "https://lordbolt.github.io/course-storage/Game_Example/story.html", 
     thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Thumbnail+Coming+Soon",
-    description: "An interactive eLearning module designed to teach nonprofit professionals the core fundraising workflows through guided, realistic scenarios."
+    description: "Description Coming Soon"
   },
   {
     id: 2,
-    title: "Compliance Training 2025",
-    type: "video",
-    source: "https://www.youtube.com/embed/ScMzIvxBSi4", 
+    title: "DiSC Assessment Quiz",
+    type: "course",
+    source: "https://lordbolt.github.io/course-storage/DiSC_Assessement_Test/story.html", 
     thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Thumbnail+Coming+Soon",
-    description: "A motion-graphics driven video explaining the updated compliance rules, translating heavy legal text into digestible visual animations."
+    description: "Description Coming Soon"
   },
   {
     id: 3,
-    title: "Leadership Soft Skills Scenario",
-    type: "image",
-    source: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80",
+    title: "5 Ways to Manage Distractions",
+    type: "course",
+    source: "https://lordbolt.github.io/course-storage/5_Ways_to_Manage_Distractions/story.html",
     thumbnail: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
-    description: "Comprehensive storyboard and visual layout for a branching scenario built in Articulate Storyline, focusing on user-choice consequences."
+    description: "Description Coming Soon"
   },
   {
     id: 4,
-    title: "Microlearning: LMS Navigation",
-    type: "course",
-    source: "https://en.wikipedia.org/wiki/Learning_management_system", 
+    title: "Excel Cheat Sheet",
+    type: "document",
+    source: "https://lordbolt.github.io/course-storage/Excel_Cheat_Sheet.pdf", 
     thumbnail: "https://placehold.co/1200x675/0f172a/4f46e5?text=Thumbnail+Coming+Soon",
-    description: "A quick, bite-sized software simulation built to onboard new employees, reducing time-to-proficiency on new platform rollouts."
+    description: "Coming Soon!"
   }
 ];
 
