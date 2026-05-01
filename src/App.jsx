@@ -59,7 +59,7 @@ const portfolioItems = [
   },
   {
     id: 3,
-    title: "Video Editing",
+    title: "Misc. videos",
     type: "video",
     source: "https://lordbolt.github.io/course-storage/Mix.mp4", 
     thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Cut.jpg",
@@ -81,8 +81,32 @@ const portfolioItems = [
     thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Learning_Styles.jpg",
     description: "Description Coming Soon"
   },
-  {
+    {
     id: 6,
+    title: "Scenario Based Activity",
+    type: "course",
+    source: "https://lordbolt.github.io/course-storage/Self_Awareness_Scenario_Based_Activity/story.html",
+    thumbnail: "https://lordbolt.github.io/course-storage/thumbnails/Scenarios.jpg",
+    description: "Description and Thumbnail Coming Soon"
+  },
+  {
+    id: 7,
+    title: "Animated Video",
+    type: "video",
+    source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Learning_Styles.jpg",
+    description: "Thumbnail Coming Soon"
+  },
+  {
+    id: 8,
+    title: "Mastering Emotional Intelligence",
+    type: "video",
+    source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
+    thumbnail: "https://lordbolt.github.io/course-storage/thumbnails/EQ.jpg",
+    description: "Description Coming Soon"
+  },
+  {
+    id: 9,
     title: "Excel Cheat Sheet",
     type: "document",
     source: "https://lordbolt.github.io/course-storage/Excel_Cheat_Sheet.pdf", 
