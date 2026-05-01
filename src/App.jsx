@@ -528,7 +528,7 @@ export default function App() {
                       src={item.thumbnail} 
                       alt={item.title} 
                       loading="lazy"
-                      className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                      className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-80"></div>
                     
@@ -609,7 +609,7 @@ export default function App() {
                     src={study.thumbnail} 
                     alt={study.title} 
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-700 group-hover:scale-105"
+                    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-all duration-500 group-hover:scale-105"
                   />
                   
                   <div className="absolute inset-0 bg-gradient-to-b from-[#030712]/10 via-[#030712]/50 to-[#030712]/95"></div>
