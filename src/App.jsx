@@ -86,11 +86,19 @@ const portfolioItems = [
     title: "Scenario Based Activity",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/Self_Awareness_Scenario_Based_Activity/story.html",
-    thumbnail: "https://lordbolt.github.io/course-storage/thumbnails/Scenarios.jpg",
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Scenarios.jpg",
     description: "Description and Thumbnail Coming Soon"
   },
-  {
+   {
     id: 7,
+    title: "Mastering Emotional Intelligence",
+    type: "video",
+    source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/EQ.jpg",
+    description: "Description Coming Soon"
+  },
+  {
+    id: 8,
     title: "Animated Video",
     type: "video",
     source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
@@ -98,15 +106,15 @@ const portfolioItems = [
     description: "Thumbnail Coming Soon"
   },
   {
-    id: 8,
-    title: "Mastering Emotional Intelligence",
-    type: "video",
-    source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
-    thumbnail: "https://lordbolt.github.io/course-storage/thumbnails/EQ.jpg",
+    id: 9,
+    title: "Branching Course/Recap Content",
+    type: "course",
+    source: "https://lordbolt.github.io/course-storage/Trusted_Advisor/story.html",
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Trusted_Advisor.jpg",
     description: "Description Coming Soon"
   },
   {
-    id: 9,
+    id: 10,
     title: "Excel Cheat Sheet",
     type: "document",
     source: "https://lordbolt.github.io/course-storage/Excel_Cheat_Sheet.pdf", 
