@@ -74,6 +74,14 @@ const portfolioItems = [
     description: "Description Coming Soon"
   },
   {
+    id: 5,
+    title: "Learning Styles",
+    type: "course",
+    source: "https://lordbolt.github.io/course-storage/Learning_Styles/story.html",
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Learning_Styles.jpg",
+    description: "Description Coming Soon"
+  },
+  {
     id: 6,
     title: "Scenario Based Activity",
     type: "course",
@@ -83,14 +91,6 @@ const portfolioItems = [
   },
   {
     id: 7,
-    title: "Mastering Emotional Intelligence",
-    type: "video",
-    source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/EQ.jpg",
-    description: "Description Coming Soon"
-  },
-  {
-    id: 8,
     title: "Animated Video",
     type: "video",
     source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
@@ -98,15 +98,15 @@ const portfolioItems = [
     description: "Thumbnail Coming Soon"
   },
   {
-    id: 9,
-    title: "Branching Course/Recap Content",
-    type: "course",
-    source: "https://lordbolt.github.io/course-storage/Trusted_Advisor/story.html",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Trusted_Advisor.jpg",
+    id: 8,
+    title: "Mastering Emotional Intelligence",
+    type: "video",
+    source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/EQ.jpg",
     description: "Description Coming Soon"
   },
   {
-    id: 10,
+    id: 9,
     title: "Excel Cheat Sheet",
     type: "document",
     source: "https://lordbolt.github.io/course-storage/Excel_Cheat_Sheet.pdf", 
@@ -125,15 +125,16 @@ const caseStudiesData = [
     tagline: "Interactive branching scenarios for conflict resolution.",
     thumbnail: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     caseStudy: {
+      tags: ["Storyline", "Soft Skills", "Branching"],
       audience: "Mid-level managers facing team conflicts.",
       challenge: "Managers were relying on static policy documents to handle interpersonal conflicts, resulting in poor outcomes and escalated disputes.",
       solution: "Developed a series of high-fidelity, interactive branching scenarios where users must navigate nuanced conversations and experience natural consequences of poor communication choices.",
       impact: "Increased positive resolution metrics by 40% in post-training assessments and received a 95% learner satisfaction score.",
       
-      // Optional extra section
+      // ✨ NEW OPTIONAL SECTION: Omit this entirely on other case studies to hide it!
       extraSection: {
-        heading: "The Design Process",
-        content: "To build authentic branches, I interviewed 12 senior leaders to collect real-world phrases that trigger defensive reactions in employees.\n\nUsing variables in Storyline, I tracked an invisible 'emotional bank account' score that influenced the final outcome."
+        heading: "Key Takeaways",
+        content: "This project taught me how to effectively map complex dialogue trees.\n\nBy using variables in Storyline, I was able to track the user's emotional intelligence score invisibly and trigger a customized feedback screen at the very end."
       },
 
       gallery: [
@@ -147,11 +148,14 @@ const caseStudiesData = [
     tagline: "Reducing HR escalations through scenario-based simulation.",
     thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     caseStudy: {
+      tags: ["Articulate Rise", "Leadership", "Corporate"],
       audience: "First-time people leaders across global branches.",
       challenge: "New managers were struggling with giving constructive feedback, leading to a 15% drop in team retention within their first six months.",
       solution: "Designed a blended learning journey combining asynchronous modules on feedback frameworks with live, role-play workshops.",
-      impact: "Reduced negative HR escalations by 30% and improved manager confidence scores by 60% post-training."
-      // No extraSection or gallery needed, UI handles this gracefully
+      impact: "Reduced negative HR escalations by 30% and improved manager confidence scores by 60% post-training.",
+      gallery: [
+        "https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+      ]
     }
   },
   {
@@ -160,6 +164,7 @@ const caseStudiesData = [
     tagline: "Upskilling 500+ employees on a new enterprise CRM.",
     thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     caseStudy: {
+      tags: ["Camtasia", "Software Sim", "Change Management"],
       audience: "Enterprise sales and customer support teams.",
       challenge: "The company migrated to a new CRM system, and employees were intimidated by the interface, causing severe workflow bottlenecks and data entry errors.",
       solution: "Developed a series of micro-learning software simulations with 'Watch, Try, Do' mechanics, paired with quick-reference PDF job aids.",
@@ -175,10 +180,14 @@ const caseStudiesData = [
     tagline: "Fostering psychological safety through storytelling.",
     thumbnail: "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     caseStudy: {
+      tags: ["Vyond", "Animation", "Compliance"],
       audience: "All full-time and part-time staff globally.",
       challenge: "Annual DEI training was perceived as a 'check-the-box' compliance activity, resulting in low engagement and retention of core concepts.",
       solution: "Replaced text-heavy slides with animated storytelling using relatable workplace personas, highlighting microaggressions and inclusive actions.",
-      impact: "Achieved a 98% completion rate within the first two weeks, and qualitative surveys indicated a significant increase in awareness."
+      impact: "Achieved a 98% completion rate within the first two weeks, and qualitative surveys indicated a significant increase in awareness.",
+      gallery: [
+        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+      ]
     }
   }
 ];
@@ -233,14 +242,29 @@ export default function App() {
   const caseStudyScrollRef = useRef(null);
   const caseStudyProgressBarRef = useRef(null);
 
-  // Lock body scroll securely when any modal is open
+  // ==========================================
+  // ✨ THE ANTI-JUMP SCROLL LOCK ✨
+  // ==========================================
   useEffect(() => {
     if (selectedItem || selectedCaseStudy) {
+      // Calculate exact scrollbar width to prevent page jump when it hides
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden'; // Ensure html tags are also locked
+      document.body.style.paddingRight = `${scrollbarWidth}px`; // Add padding to replace scrollbar
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      document.body.style.paddingRight = '0px';
     }
-    return () => { document.body.style.overflow = 'unset'; };
+    
+    // Cleanup function when unmounting
+    return () => { 
+      document.body.style.overflow = ''; 
+      document.documentElement.style.overflow = '';
+      document.body.style.paddingRight = '0px';
+    };
   }, [selectedItem, selectedCaseStudy]);
 
   const closeModal = () => {
@@ -490,7 +514,6 @@ export default function App() {
             className="flex overflow-x-auto gap-6 md:gap-8 px-6 md:px-12 xl:px-[calc((100%-1152px)/2)] snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth"
           >
             {portfolioItems.map((item) => (
-              /* REMOVED FadeInSection for instant scroll rendering */
               <div 
                 key={item.id} 
                 className="w-[85vw] md:w-[24rem] lg:w-[28rem] shrink-0 snap-center flex flex-col group cursor-pointer"
@@ -575,7 +598,6 @@ export default function App() {
             className="flex overflow-x-auto gap-6 md:gap-8 snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth"
           >
             {caseStudiesData.map((study) => (
-              /* REMOVED FadeInSection for instant scroll rendering */
               <div key={study.id} className="w-[85vw] md:w-[20rem] lg:w-[22rem] shrink-0 snap-center">
                 <div 
                   onClick={() => setSelectedCaseStudy(study)}
