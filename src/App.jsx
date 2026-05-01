@@ -74,14 +74,6 @@ const portfolioItems = [
     description: "Description Coming Soon"
   },
   {
-    id: 5,
-    title: "Learning Styles",
-    type: "course",
-    source: "https://lordbolt.github.io/course-storage/Learning_Styles/story.html",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Learning_Styles.jpg",
-    description: "Description Coming Soon"
-  },
-    {
     id: 6,
     title: "Scenario Based Activity",
     type: "course",
@@ -89,7 +81,7 @@ const portfolioItems = [
     thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Scenarios.jpg",
     description: "Description and Thumbnail Coming Soon"
   },
-   {
+  {
     id: 7,
     title: "Mastering Emotional Intelligence",
     type: "video",
