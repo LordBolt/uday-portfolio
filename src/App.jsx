@@ -129,10 +129,13 @@ const caseStudiesData = [
       challenge: "Managers were relying on static policy documents to handle interpersonal conflicts, resulting in poor outcomes and escalated disputes.",
       solution: "Developed a series of high-fidelity, interactive branching scenarios where users must navigate nuanced conversations and experience natural consequences of poor communication choices.",
       impact: "Increased positive resolution metrics by 40% in post-training assessments and received a 95% learner satisfaction score.",
+      
+      // Optional extra section
       extraSection: {
         heading: "The Design Process",
         content: "To build authentic branches, I interviewed 12 senior leaders to collect real-world phrases that trigger defensive reactions in employees.\n\nUsing variables in Storyline, I tracked an invisible 'emotional bank account' score that influenced the final outcome."
       },
+
       gallery: [
         "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
       ]
@@ -148,6 +151,7 @@ const caseStudiesData = [
       challenge: "New managers were struggling with giving constructive feedback, leading to a 15% drop in team retention within their first six months.",
       solution: "Designed a blended learning journey combining asynchronous modules on feedback frameworks with live, role-play workshops.",
       impact: "Reduced negative HR escalations by 30% and improved manager confidence scores by 60% post-training."
+      // No extraSection or gallery needed, UI handles this gracefully
     }
   },
   {
@@ -185,22 +189,22 @@ const caseStudiesData = [
 const skills = [
   {
     category: "Instructional Design & Strategy",
-    icon: <PenTool size={22} className="text-indigo-400" />,
+    icon: <PenTool size={22} />,
     items: ["Customer & Product Education", "Learning Experience Design (LXD)", "Curriculum & Storyboarding", "Scenario & Interactive Learning", "Blended Learning (ILT, VILT, WBT)", "UI/UX Flaw Identification"]
   },
   {
     category: "Course Authoring & Media",
-    icon: <MonitorPlay size={22} className="text-indigo-400" />,
+    icon: <MonitorPlay size={22} />,
     items: ["Articulate Storyline 360", "Adobe After Effects", "Articulate Rise 360", "Adobe Premiere Pro", "SCORM Development", "Adobe Audition", "Camtasia", "Adobe Photoshop", "Canva", "Adobe Illustrator"]
   },
   {
     category: "AI Content Creation",
-    icon: <Sparkles size={22} className="text-indigo-400" />,
+    icon: <Sparkles size={22} />,
     items: ["AI Topic Analysis & Structuring", "Generate Storyboards & Scripts", "Iterative Enhancement Workflows", "Prompt Engineering & AI Ideation"]
   },
   {
     category: "LMS & Learning Tech",
-    icon: <Server size={22} className="text-indigo-400" />,
+    icon: <Server size={22} />,
     items: ["Moodle LMS Administration", "Course Creation & User Management", "Troubleshooting & Reporting", "LMS Optimization"]
   }
 ];
@@ -210,6 +214,7 @@ export default function App() {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSkillTab, setActiveSkillTab] = useState(0); // NEW: State for interactive tabs
   
   // Conditional UI State
   const [showProjectScroll, setShowProjectScroll] = useState(false);
@@ -565,7 +570,7 @@ export default function App() {
                   {/* DOM Manipulation handled via Ref for zero-render high performance */}
                   <div 
                     ref={progressBarRef}
-                    className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear"
+                    className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear w-0"
                     style={{ width: '2%' }}
                   ></div>
                 </div>
@@ -645,7 +650,7 @@ export default function App() {
                 <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
                   <div 
                     ref={caseStudyProgressBarRef}
-                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-75 ease-linear"
+                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-75 ease-linear w-0"
                     style={{ width: '2%' }}
                   ></div>
                 </div>
@@ -655,42 +660,64 @@ export default function App() {
         </section>
 
         {/* ==========================================
-            SKILLS SECTION 
+            SKILLS SECTION (Interactive Tab Dashboard)
             ========================================== */}
         <section id="skills" className="py-24 px-6 max-w-6xl mx-auto">
           <FadeInSection delay={0}>
-            <div className="mb-16 md:mb-20 text-center md:text-left">
+            <div className="mb-12 text-center md:text-left">
               <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">Technical Arsenal</h2>
               <p className="text-slate-400 max-w-2xl text-lg font-medium">The software, methodologies, and tools I use to build experiences.</p>
             </div>
           </FadeInSection>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {skills.map((skill, idx) => (
-              <FadeInSection key={idx} delay={idx * 150} className="h-full">
-                <div 
-                  className="group relative overflow-hidden rounded-3xl bg-slate-900/50 border border-slate-800 shadow-lg p-8 md:p-10 transition-all duration-300 hover:bg-slate-900/80 hover:border-indigo-500/30 hover:shadow-[0_0_30px_rgba(79,70,229,0.1)] flex flex-col h-full"
-                >
-                  <div className="relative z-10 flex flex-col h-full">
-                    <div className="flex items-center gap-4 mb-8">
-                      <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-indigo-500/10 group-hover:border-indigo-500/30 transition-all duration-300 shrink-0">
-                        {skill.icon}
-                      </div>
-                      <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-indigo-50 transition-colors">{skill.category}</h3>
+          <FadeInSection delay={200}>
+            {/* ✨ CHANGED: Unified Glass Panel Layout for Perfect Height Alignment */}
+            <div className="flex flex-col lg:flex-row w-full bg-slate-900/40 backdrop-blur-xl border border-slate-800/80 rounded-3xl overflow-hidden shadow-2xl min-h-[400px]">
+              
+              {/* Left Column: Sidebar Tabs */}
+              <div className="w-full lg:w-[380px] shrink-0 bg-slate-900/80 border-b lg:border-b-0 lg:border-r border-slate-800/80 p-4 lg:p-6 flex flex-row lg:flex-col lg:justify-center gap-2 overflow-x-auto hide-scrollbar snap-x relative z-20">
+                {skills.map((skill, idx) => (
+                  <button 
+                    key={idx}
+                    onClick={() => setActiveSkillTab(idx)}
+                    className={`w-full flex items-center gap-3 p-3 lg:p-4 rounded-xl transition-all duration-300 snap-start whitespace-nowrap text-left border focus:outline-none ${
+                      activeSkillTab === idx 
+                      ? 'bg-indigo-500/10 border-indigo-500/30 shadow-[0_0_15px_rgba(79,70,229,0.05)]' 
+                      : 'border-transparent hover:bg-slate-800/50 hover:border-slate-700/50'
+                    }`}
+                  >
+                    <div className={`transition-colors duration-300 ${activeSkillTab === idx ? 'text-indigo-400' : 'text-slate-500'}`}>
+                      {/* React.cloneElement lets us dynamically shrink the icons from the data array */}
+                      {React.cloneElement(skill.icon, { size: 18 })}
                     </div>
-                    
-                    <div className="flex flex-wrap gap-2.5">
-                      {skill.items.map((item, i) => (
-                        <span key={i} className="px-3 py-1.5 bg-slate-950/50 border border-slate-800 rounded-lg text-[14px] font-medium text-slate-300 cursor-default">
-                          {item}
-                        </span>
-                      ))}
+                    <span className={`font-semibold tracking-wide transition-colors duration-300 text-[14px] ${activeSkillTab === idx ? 'text-indigo-100' : 'text-slate-400'}`}>
+                      {skill.category}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Right Column: Active Content Window */}
+              <div className="w-full flex-1 p-8 lg:p-12 flex flex-col justify-center relative overflow-hidden bg-[#030712]/20">
+                
+                {/* Decorative background glow for the active window */}
+                <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none transition-all duration-700"></div>
+                
+                {/* Two-column structural list */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-10 relative z-10">
+                  {skills[activeSkillTab].items.map((item, i) => (
+                    <div key={i} className="flex items-start gap-3.5 group">
+                      <div className="mt-2 w-1.5 h-1.5 rounded-full bg-indigo-500 opacity-80 shrink-0 group-hover:scale-150 group-hover:bg-sky-400 transition-all duration-300"></div>
+                      <span className="text-slate-300 font-medium text-[14px] lg:text-[15px] leading-relaxed group-hover:text-slate-100 transition-colors">
+                        {item}
+                      </span>
                     </div>
-                  </div>
+                  ))}
                 </div>
-              </FadeInSection>
-            ))}
-          </div>
+                
+              </div>
+            </div>
+          </FadeInSection>
         </section>
 
       </div>
