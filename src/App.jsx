@@ -185,34 +185,22 @@ const caseStudiesData = [
 const skills = [
   {
     category: "Instructional Design & Strategy",
-    icon: <PenTool size={24} className="text-emerald-400" />,
-    gradient: "from-emerald-500/10 to-teal-500/5",
-    dotColor: "bg-emerald-400 text-emerald-400",
-    borderGlow: "group-hover:border-emerald-500/40",
+    icon: <PenTool size={22} className="text-indigo-400" />,
     items: ["Customer & Product Education", "Learning Experience Design (LXD)", "Curriculum & Storyboarding", "Scenario & Interactive Learning", "Blended Learning (ILT, VILT, WBT)", "UI/UX Flaw Identification"]
   },
   {
-    category: "Course Authoring & Media Production",
-    icon: <MonitorPlay size={24} className="text-amber-400" />,
-    gradient: "from-amber-500/10 to-orange-500/5",
-    dotColor: "bg-amber-400 text-amber-400",
-    borderGlow: "group-hover:border-amber-500/40",
+    category: "Course Authoring & Media",
+    icon: <MonitorPlay size={22} className="text-indigo-400" />,
     items: ["Articulate Storyline 360", "Adobe After Effects", "Articulate Rise 360", "Adobe Premiere Pro", "SCORM Development", "Adobe Audition", "Camtasia", "Adobe Photoshop", "Canva", "Adobe Illustrator"]
   },
   {
     category: "AI Content Creation",
-    icon: <Sparkles size={24} className="text-indigo-400" />,
-    gradient: "from-indigo-500/10 to-blue-500/5",
-    dotColor: "bg-indigo-400 text-indigo-400",
-    borderGlow: "group-hover:border-indigo-500/40",
+    icon: <Sparkles size={22} className="text-indigo-400" />,
     items: ["AI Topic Analysis & Structuring", "Generate Storyboards & Scripts", "Iterative Enhancement Workflows", "Prompt Engineering & AI Ideation"]
   },
   {
-    category: "LMS & Learning Technologies",
-    icon: <Server size={24} className="text-pink-400" />,
-    gradient: "from-pink-500/10 to-rose-500/5",
-    dotColor: "bg-pink-400 text-pink-400",
-    borderGlow: "group-hover:border-pink-500/40",
+    category: "LMS & Learning Tech",
+    icon: <Server size={22} className="text-indigo-400" />,
     items: ["Moodle LMS Administration", "Course Creation & User Management", "Troubleshooting & Reporting", "LMS Optimization"]
   }
 ];
@@ -223,11 +211,52 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   
+  // Conditional UI State
+  const [showProjectScroll, setShowProjectScroll] = useState(false);
+  const [showCaseStudyScroll, setShowCaseStudyScroll] = useState(false);
+  
   // Performance Refs
   const scrollRef = useRef(null);
   const progressBarRef = useRef(null);
   const caseStudyScrollRef = useRef(null);
   const caseStudyProgressBarRef = useRef(null);
+  const mouseSpotlightRef = useRef(null);
+
+  // ==========================================
+  // ✨ INTERACTIVE MOUSE SPOTLIGHT ✨
+  // High-performance pointer tracking
+  // ==========================================
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (mouseSpotlightRef.current) {
+        // Creates a smooth subtle glow exactly where the cursor is
+        mouseSpotlightRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(79, 70, 229, 0.08), transparent 40%)`;
+      }
+    };
+    
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  // ==========================================
+  // ✨ CONDITIONAL SCROLL DETECTION ✨
+  // Hides arrows/bars if items fit on screen
+  // ==========================================
+  useEffect(() => {
+    const checkScrollable = () => {
+      if (scrollRef.current) {
+        setShowProjectScroll(scrollRef.current.scrollWidth > scrollRef.current.clientWidth);
+      }
+      if (caseStudyScrollRef.current) {
+        setShowCaseStudyScroll(caseStudyScrollRef.current.scrollWidth > caseStudyScrollRef.current.clientWidth);
+      }
+    };
+
+    // Check on mount and window resize
+    setTimeout(checkScrollable, 150); // slight delay to allow layout to settle
+    window.addEventListener('resize', checkScrollable);
+    return () => window.removeEventListener('resize', checkScrollable);
+  }, []);
 
   // ==========================================
   // ✨ THE ANTI-JUMP SCROLL LOCK ✨
@@ -264,7 +293,7 @@ export default function App() {
       if (scrollWidth === clientWidth) return;
       
       const progress = (scrollLeft / (scrollWidth - clientWidth)) * 100;
-      progressBarRef.current.style.width = `${progress}%`;
+      progressBarRef.current.style.width = `${Math.max(2, progress)}%`;
     }
   };
 
@@ -282,7 +311,7 @@ export default function App() {
       if (scrollWidth === clientWidth) return;
       
       const progress = (scrollLeft / (scrollWidth - clientWidth)) * 100;
-      caseStudyProgressBarRef.current.style.width = `${progress}%`;
+      caseStudyProgressBarRef.current.style.width = `${Math.max(2, progress)}%`;
     }
   };
 
@@ -348,59 +377,17 @@ export default function App() {
           background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
           background-size: 32px 32px;
         }
-
-        /* Fluid Mesh Gradient Blobs & Spotlight */
-        @keyframes blob {
-          0% { transform: translate(0px, 0px) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-          100% { transform: translate(0px, 0px) scale(1); }
-        }
-        .animate-blob { 
-          animation: blob 25s infinite ease-in-out; 
-          will-change: transform;
-        }
-        .animation-delay-2000 { animation-delay: 2s; }
-        .animation-delay-4000 { animation-delay: 4s; }
-
-        /* Spotlight Animation from your HTML */
-        @keyframes breathe {
-            0% { transform: translateX(-50%) scale(1); opacity: 0.7; }
-            100% { transform: translateX(-50%) scale(1.15); opacity: 1; }
-        }
-        .spotlight-container {
-            position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-        }
-        .spotlight {
-            position: absolute; top: -20%; left: 50%; width: 70vw; height: 70vw;
-            transform: translateX(-50%);
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(56, 189, 248, 0.05) 40%, transparent 70%);
-            border-radius: 50%;
-            animation: breathe 8s ease-in-out infinite alternate;
-        }
-        
-        /* Text Gradient Shine */
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
       `}</style>
       
       {/* ==========================================
-          BACKGROUND LAYER (Dots, Glows, & Spotlight)
+          BACKGROUND LAYER (Dots, Vignette, & Mouse Spotlight)
           ========================================== */}
       <div className="fixed inset-0 z-0 pointer-events-none bg-[#030712]">
         <div className="absolute inset-0 bg-dots"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030712]/40 to-[#030712]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030712]/60 to-[#030712]"></div>
         
-        {/* Animated Cinematic Spotlight */}
-        <div className="spotlight-container">
-            <div className="spotlight"></div>
-        </div>
-
-        {/* Visible Floating Mesh Blobs */}
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-600/20 blur-[100px] animate-blob mix-blend-screen"></div>
-        <div className="absolute top-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/20 blur-[100px] animate-blob animation-delay-2000 mix-blend-screen"></div>
-        <div className="absolute bottom-[-20%] left-[20%] w-[50%] h-[50%] rounded-full bg-violet-600/20 blur-[100px] animate-blob animation-delay-4000 mix-blend-screen"></div>
+        {/* Invisible Spotlight tracking the user's cursor */}
+        <div ref={mouseSpotlightRef} className="absolute inset-0 transition-opacity duration-300"></div>
       </div>
 
       {/* ==========================================
@@ -423,25 +410,27 @@ export default function App() {
       <div className="relative z-10 flex-1">
         
         {/* ==========================================
-            HERO SECTION
+            HERO SECTION (Split Humanized Layout)
             ========================================== */}
-        <section id="home" className="pt-32 pb-24 px-6 max-w-6xl mx-auto flex flex-col items-center justify-center text-center min-h-screen">
-          <div className="space-y-8 max-w-4xl relative">
+        <section id="home" className="pt-32 pb-24 px-6 max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center justify-center min-h-screen gap-12 md:gap-8 relative z-10">
+          
+          {/* Left Text Block */}
+          <div className="space-y-8 flex-1 w-full max-w-2xl text-center md:text-left">
             <FadeInSection delay={0}>
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-[1.1] tracking-tight">
-                Translating complexity <br className="hidden md:block" /> 
-                into <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-indigo-400 to-sky-400" style={{backgroundSize: '200% auto', animation: 'shine 4s linear infinite'}}>clarity.</span>
+                Translating complexity <br className="hidden lg:block" /> 
+                into <span className="text-indigo-400">clarity.</span>
               </h1>
             </FadeInSection>
             
             <FadeInSection delay={200}>
-              <p className="text-lg md:text-xl text-slate-400 leading-relaxed max-w-3xl mx-auto font-light">
+              <p className="text-lg md:text-xl text-slate-400 leading-relaxed max-w-xl mx-auto md:mx-0 font-light text-balance">
                 Hi, I'm Uday. I design <span className="text-white font-medium">end-to-end learning solutions</span>. By blending <span className="text-indigo-400 font-medium">adult learning theories</span> with <span className="text-sky-400 font-medium">premium multimedia</span>, I translate complex concepts into intuitive and engaging training programs.
               </p>
             </FadeInSection>
             
             <FadeInSection delay={400}>
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-4">
                 <button 
                   onClick={() => scrollTo('projects')} 
                   className="px-8 py-3.5 bg-white text-slate-950 font-bold rounded-full hover:bg-slate-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all flex items-center gap-2"
@@ -480,6 +469,20 @@ export default function App() {
               </div>
             </FadeInSection>
           </div>
+
+          {/* Right Portrait Block */}
+          <FadeInSection delay={300} className="flex-1 flex justify-center md:justify-end w-full max-w-[280px] sm:max-w-[320px] md:max-w-md">
+            <div className="relative aspect-square w-full rounded-full border border-slate-700/50 p-2 bg-slate-900/50 shadow-2xl backdrop-blur-sm group">
+              <img 
+                src="/profile.jpg" 
+                alt="Uday Patel" 
+                className="rounded-full w-full h-full object-cover bg-slate-800 text-slate-500 text-sm flex items-center justify-center" 
+              />
+              {/* Subtle accent ring */}
+              <div className="absolute inset-0 rounded-full border border-indigo-500/20 shadow-[0_0_30px_rgba(79,70,229,0.1)] pointer-events-none transition-all duration-500 group-hover:border-indigo-400/40"></div>
+            </div>
+          </FadeInSection>
+
         </section>
 
         {/* ==========================================
@@ -493,27 +496,29 @@ export default function App() {
                 <p className="text-slate-400 max-w-2xl text-lg font-medium text-left">A curated selection of interactive modules, videos, and design architecture.</p>
               </div>
               
-              {/* Responsive Navigation Arrows / Swipe Indicator */}
-              <div className="flex items-center gap-3 mt-2 md:mt-0">
-                <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
-                  <button onClick={scrollLeft} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
-                    <ChevronLeft size={24} />
-                  </button>
-                  <button onClick={scrollRight} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
-                    <ChevronRight size={24} />
-                  </button>
+              {/* Responsive Navigation Arrows / Swipe Indicator - conditionally rendered */}
+              {showProjectScroll && (
+                <div className="flex items-center gap-3 mt-2 md:mt-0">
+                  <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
+                    <button onClick={scrollLeft} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                      <ChevronLeft size={24} />
+                    </button>
+                    <button onClick={scrollRight} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                      <ChevronRight size={24} />
+                    </button>
+                  </div>
+                  <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-slate-500 text-sm font-medium">
+                    <MoveHorizontal size={16} className="animate-pulse text-indigo-400" /> Swipe
+                  </div>
                 </div>
-                <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-slate-500 text-sm font-medium">
-                  <MoveHorizontal size={16} className="animate-pulse text-indigo-400" /> Swipe
-                </div>
-              </div>
+              )}
             </div>
           </FadeInSection>
           
           <div 
             ref={scrollRef}
             onScroll={handleScroll}
-            className="flex overflow-x-auto gap-6 md:gap-8 px-6 md:px-12 xl:px-[calc((100%-1152px)/2)] snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth"
+            className={`flex overflow-x-auto gap-6 md:gap-8 px-6 md:px-12 xl:px-[calc((100%-1152px)/2)] snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth ${!showProjectScroll && 'md:justify-center xl:justify-start'}`}
           >
             {portfolioItems.map((item) => (
               <div 
@@ -525,7 +530,7 @@ export default function App() {
                   className="flex flex-col h-full bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 md:p-6 transition-all duration-500 hover:bg-slate-900/60 hover:-translate-y-2 hover:border-slate-700 hover:shadow-[0_8px_30px_rgba(79,70,229,0.15)]"
                 >
                   {/* Image Container */}
-                  <div className="w-full aspect-[16/9] relative rounded-2xl overflow-hidden bg-slate-950 mb-6">
+                  <div className="w-full aspect-[16/9] relative rounded-2xl overflow-hidden bg-slate-950 mb-6 border border-slate-800/50">
                     <img 
                       src={item.thumbnail} 
                       alt={item.title} 
@@ -553,17 +558,20 @@ export default function App() {
             ))}
           </div>
 
-          <FadeInSection delay={400}>
-            <div className="max-w-6xl mx-auto px-6 mt-4 flex justify-center">
-              <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
-                {/* DOM Manipulation handled via Ref for zero-render high performance */}
-                <div 
-                  ref={progressBarRef}
-                  className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear w-0"
-                ></div>
+          {showProjectScroll && (
+            <FadeInSection delay={400}>
+              <div className="max-w-6xl mx-auto px-6 mt-4 flex justify-center">
+                <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
+                  {/* DOM Manipulation handled via Ref for zero-render high performance */}
+                  <div 
+                    ref={progressBarRef}
+                    className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear"
+                    style={{ width: '2%' }}
+                  ></div>
+                </div>
               </div>
-            </div>
-          </FadeInSection>
+            </FadeInSection>
+          )}
         </section>
 
         {/* ==========================================
@@ -578,26 +586,28 @@ export default function App() {
               </div>
               
               {/* Responsive Navigation Arrows / Swipe Indicator */}
-              <div className="flex items-center gap-3 mt-2 md:mt-0">
-                <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
-                  <button onClick={scrollCaseStudyLeft} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
-                    <ChevronLeft size={24} />
-                  </button>
-                  <button onClick={scrollCaseStudyRight} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
-                    <ChevronRight size={24} />
-                  </button>
+              {showCaseStudyScroll && (
+                <div className="flex items-center gap-3 mt-2 md:mt-0">
+                  <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
+                    <button onClick={scrollCaseStudyLeft} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                      <ChevronLeft size={24} />
+                    </button>
+                    <button onClick={scrollCaseStudyRight} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                      <ChevronRight size={24} />
+                    </button>
+                  </div>
+                  <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-slate-500 text-sm font-medium">
+                    <MoveHorizontal size={16} className="animate-pulse text-indigo-400" /> Swipe
+                  </div>
                 </div>
-                <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-slate-500 text-sm font-medium">
-                  <MoveHorizontal size={16} className="animate-pulse text-indigo-400" /> Swipe
-                </div>
-              </div>
+              )}
             </div>
           </FadeInSection>
 
           <div 
             ref={caseStudyScrollRef}
             onScroll={handleCaseStudyScroll}
-            className="flex overflow-x-auto gap-6 md:gap-8 snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth"
+            className={`flex overflow-x-auto gap-6 md:gap-8 snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth ${!showCaseStudyScroll && 'md:justify-center xl:justify-start'}`}
           >
             {caseStudiesData.map((study) => (
               <div key={study.id} className="w-[85vw] md:w-[20rem] lg:w-[22rem] shrink-0 snap-center">
@@ -629,16 +639,19 @@ export default function App() {
             ))}
           </div>
 
-          <FadeInSection delay={400}>
-            <div className="max-w-6xl mx-auto mt-4 flex justify-center">
-              <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
-                <div 
-                  ref={caseStudyProgressBarRef}
-                  className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-75 ease-linear w-0"
-                ></div>
+          {showCaseStudyScroll && (
+            <FadeInSection delay={400}>
+              <div className="max-w-6xl mx-auto mt-4 flex justify-center">
+                <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
+                  <div 
+                    ref={caseStudyProgressBarRef}
+                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-75 ease-linear"
+                    style={{ width: '2%' }}
+                  ></div>
+                </div>
               </div>
-            </div>
-          </FadeInSection>
+            </FadeInSection>
+          )}
         </section>
 
         {/* ==========================================
@@ -654,30 +667,25 @@ export default function App() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {skills.map((skill, idx) => (
-              <FadeInSection key={idx} delay={idx * 150}>
+              <FadeInSection key={idx} delay={idx * 150} className="h-full">
                 <div 
-                  className={`group relative overflow-hidden rounded-3xl bg-slate-900/40 backdrop-blur-xl border border-slate-800 shadow-xl p-8 md:p-10 transition-all duration-500 hover:bg-slate-900/60 hover:-translate-y-1 ${skill.borderGlow} flex flex-col h-full`}
+                  className="group relative overflow-hidden rounded-3xl bg-slate-900/50 border border-slate-800 shadow-lg p-8 md:p-10 transition-all duration-300 hover:bg-slate-900/80 hover:border-indigo-500/30 hover:shadow-[0_0_30px_rgba(79,70,229,0.1)] flex flex-col h-full"
                 >
-                  <div className={`absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br ${skill.gradient} rounded-full blur-[80px] opacity-30 group-hover:opacity-70 transition-opacity duration-700 pointer-events-none`}></div>
-                  
                   <div className="relative z-10 flex flex-col h-full">
-                    <div className="flex items-center gap-5 mb-8">
-                      <div className="w-14 h-14 rounded-2xl bg-slate-950/80 border border-slate-700/50 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-500 shrink-0">
+                    <div className="flex items-center gap-4 mb-8">
+                      <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-indigo-500/10 group-hover:border-indigo-500/30 transition-all duration-300 shrink-0">
                         {skill.icon}
                       </div>
-                      <h3 className="text-2xl font-extrabold text-white tracking-tight drop-shadow-sm">{skill.category}</h3>
+                      <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-indigo-50 transition-colors">{skill.category}</h3>
                     </div>
                     
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-4">
+                    <div className="flex flex-wrap gap-2.5">
                       {skill.items.map((item, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <div className={`w-1.5 h-1.5 rounded-full ${skill.dotColor} shadow-[0_0_8px_currentColor] opacity-80 shrink-0 mt-2`}></div>
-                          <span className="text-left text-slate-400 text-[15px] leading-snug font-medium group-hover:text-slate-200 transition-colors">
-                            {item}
-                          </span>
-                        </li>
+                        <span key={i} className="px-3 py-1.5 bg-slate-950/50 border border-slate-800 rounded-lg text-[14px] font-medium text-slate-300 cursor-default">
+                          {item}
+                        </span>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 </div>
               </FadeInSection>
