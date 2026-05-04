@@ -42,6 +42,14 @@ const FadeInSection = ({ children, delay = 0, className = "" }) => {
 // ==========================================
 const portfolioItems = [
   {
+    id: 11, // NEW WEEKEND PROJECT
+    title: "Mobile-First Microlearning",
+    type: "course", 
+    source: "#", // Add your Storyline export link here later
+    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Placeholder mobile mockup
+    description: "A 9:16 aspect ratio Storyline build designed to mimic a native mobile app experience."
+  },
+  {
     id: 1,
     title: "A Game in Storyline",
     type: "course", 
@@ -120,65 +128,43 @@ const portfolioItems = [
 // ==========================================
 const caseStudiesData = [
   {
-    id: 101,
-    title: "Leadership Soft Skills",
-    tagline: "Interactive branching scenarios for conflict resolution.",
-    thumbnail: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    caseStudy: {
-      audience: "Mid-level managers facing team conflicts.",
-      challenge: "Managers were relying on static policy documents to handle interpersonal conflicts, resulting in poor outcomes and escalated disputes.",
-      solution: "Developed a series of high-fidelity, interactive branching scenarios where users must navigate nuanced conversations and experience natural consequences of poor communication choices.",
-      impact: "Increased positive resolution metrics by 40% in post-training assessments and received a 95% learner satisfaction score.",
-      
-      // Optional extra section
-      extraSection: {
-        heading: "The Design Process",
-        content: "To build authentic branches, I interviewed 12 senior leaders to collect real-world phrases that trigger defensive reactions in employees.\n\nUsing variables in Storyline, I tracked an invisible 'emotional bank account' score that influenced the final outcome."
-      },
-
-      gallery: [
-        "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-      ]
-    }
-  },
-  {
     id: 102,
-    title: "New Manager Onboarding",
-    tagline: "Reducing HR escalations through scenario-based simulation.",
-    thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    title: "Optimizing Storyline with JavaScript",
+    tagline: "Bypassing native triggers for scalable, dynamic scoring.",
+    thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     caseStudy: {
-      audience: "First-time people leaders across global branches.",
-      challenge: "New managers were struggling with giving constructive feedback, leading to a 15% drop in team retention within their first six months.",
-      solution: "Designed a blended learning journey combining asynchronous modules on feedback frameworks with live, role-play workshops.",
-      impact: "Reduced negative HR escalations by 30% and improved manager confidence scores by 60% post-training."
-      // No extraSection or gallery needed, UI handles this gracefully
+      audience: "Corporate learners requiring complex, randomized assessments.",
+      challenge: "Building complex scoring logic and dynamic feedback in Articulate Storyline traditionally requires hundreds of convoluted variables and triggers. This creates file bloat, lag, and makes future updates a maintenance nightmare.",
+      solution: "Embedded custom JavaScript directly into the Storyline file to handle all math, arrays, and scoring logic invisibly in the background. The script processes user inputs and seamlessly returns localized feedback.",
+      impact: "The final course file is significantly lighter, completely scalable, and eliminated 'trigger-lag' for the end user.",
+      extraSection: {
+        heading: "The Technical Shift",
+        content: "Instead of clicking through endless trigger menus, writing 20 lines of JS allowed me to manipulate Storyline's native variables dynamically. This project cemented my belief in treating authoring tools as blank canvases rather than restrictive boxes."
+      }
     }
   },
   {
     id: 103,
-    title: "Software Migration",
-    tagline: "Upskilling 500+ employees on a new enterprise CRM.",
+    title: "AI-Assisted LXD Portfolio",
+    tagline: "Designing a modern web experience using AI and React.",
     thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     caseStudy: {
-      audience: "Enterprise sales and customer support teams.",
-      challenge: "The company migrated to a new CRM system, and employees were intimidated by the interface, causing severe workflow bottlenecks and data entry errors.",
-      solution: "Developed a series of micro-learning software simulations with 'Watch, Try, Do' mechanics, paired with quick-reference PDF job aids.",
-      impact: "Decreased IT helpdesk tickets related to the CRM by 45% in the first month of deployment.",
-      gallery: [
-        "https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
-      ]
+      audience: "Hiring managers, recruiters, and Learning Experience Design peers.",
+      challenge: "Standard ID portfolios rely on restrictive, templated builders (like Wix or Google Sites) that fail to demonstrate an understanding of modern UI/UX design, accessibility, and technical adaptability.",
+      solution: "Architected a custom, responsive web application from scratch. I utilized advanced prompting workflows alongside Large Language Models to rapidly prototype, debug, and deploy a React/Tailwind frontend.",
+      impact: "Showcases a deep understanding of modern web technologies, aesthetic layout principles, and the ability to leverage AI as a powerful co-pilot to multiply development efficiency.",
     }
   },
   {
     id: 104,
-    title: "Diversity & Inclusion",
-    tagline: "Fostering psychological safety through storytelling.",
-    thumbnail: "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    title: "Mobile-First Microlearning",
+    tagline: "Breaking out of the 16:9 desktop constraint.",
+    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     caseStudy: {
-      audience: "All full-time and part-time staff globally.",
-      challenge: "Annual DEI training was perceived as a 'check-the-box' compliance activity, resulting in low engagement and retention of core concepts.",
-      solution: "Replaced text-heavy slides with animated storytelling using relatable workplace personas, highlighting microaggressions and inclusive actions.",
-      impact: "Achieved a 98% completion rate within the first two weeks, and qualitative surveys indicated a significant increase in awareness."
+      audience: "Frontline and retail employees who consume training primarily on mobile devices.",
+      challenge: "Standard corporate eLearning is designed for desktop monitors. When accessed on mobile, the text becomes unreadable, buttons are too small to tap, and the horizontal layout forces awkward screen rotation.",
+      solution: "Built a custom 9:16 (portrait) Storyline module optimized entirely for mobile screens. Replaced the default player with a custom bottom-navigation bar and utilized large touch-targets and swipe mechanics.",
+      impact: "Proves an advanced capability in responsive Learning Experience Design, prioritizing the modern learner's device preferences and reducing interaction friction."
     }
   }
 ];
@@ -214,7 +200,7 @@ export default function App() {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSkillTab, setActiveSkillTab] = useState(0); // NEW: State for interactive tabs
+  const [activeSkillTab, setActiveSkillTab] = useState(0); 
   
   // Conditional UI State
   const [showProjectScroll, setShowProjectScroll] = useState(false);
@@ -229,12 +215,10 @@ export default function App() {
 
   // ==========================================
   // ✨ INTERACTIVE MOUSE SPOTLIGHT ✨
-  // High-performance pointer tracking
   // ==========================================
   useEffect(() => {
     const handleMouseMove = (e) => {
       if (mouseSpotlightRef.current) {
-        // Creates a smooth subtle glow exactly where the cursor is
         mouseSpotlightRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(79, 70, 229, 0.08), transparent 40%)`;
       }
     };
@@ -245,7 +229,6 @@ export default function App() {
 
   // ==========================================
   // ✨ CONDITIONAL SCROLL DETECTION ✨
-  // Hides arrows/bars if items fit on screen
   // ==========================================
   useEffect(() => {
     const checkScrollable = () => {
@@ -257,8 +240,7 @@ export default function App() {
       }
     };
 
-    // Check on mount and window resize
-    setTimeout(checkScrollable, 150); // slight delay to allow layout to settle
+    setTimeout(checkScrollable, 150); 
     window.addEventListener('resize', checkScrollable);
     return () => window.removeEventListener('resize', checkScrollable);
   }, []);
@@ -357,7 +339,6 @@ export default function App() {
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
         .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
         
-        /* Premium Custom Scrollbar for Windows/Linux */
         ::-webkit-scrollbar {
           width: 8px;
           height: 8px;
@@ -377,7 +358,6 @@ export default function App() {
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         html, body { overflow-x: hidden; margin: 0; padding: 0; }
         
-        /* Premium Background Dot Grid */
         .bg-dots {
           background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
           background-size: 32px 32px;
@@ -385,7 +365,7 @@ export default function App() {
       `}</style>
       
       {/* ==========================================
-          BACKGROUND LAYER (Dots, Vignette, & Mouse Spotlight)
+          BACKGROUND LAYER
           ========================================== */}
       <div className="fixed inset-0 z-0 pointer-events-none bg-[#030712]">
         <div className="absolute inset-0 bg-dots"></div>
@@ -415,7 +395,7 @@ export default function App() {
       <div className="relative z-10 flex-1">
         
         {/* ==========================================
-            HERO SECTION (Split Humanized Layout)
+            HERO SECTION
             ========================================== */}
         <section id="home" className="pt-32 pb-24 px-6 max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center justify-center min-h-screen gap-12 md:gap-8 relative z-10">
           
@@ -570,7 +550,7 @@ export default function App() {
                   {/* DOM Manipulation handled via Ref for zero-render high performance */}
                   <div 
                     ref={progressBarRef}
-                    className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear w-0"
+                    className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear"
                     style={{ width: '2%' }}
                   ></div>
                 </div>
@@ -580,7 +560,7 @@ export default function App() {
         </section>
 
         {/* ==========================================
-            NEW: CASE STUDIES SECTION (Vertical Cards)
+            CASE STUDIES SECTION
             ========================================== */}
         <section id="casestudies" className="py-24 px-6 max-w-6xl mx-auto w-full relative z-10">
           <FadeInSection delay={0}>
@@ -671,7 +651,6 @@ export default function App() {
           </FadeInSection>
           
           <FadeInSection delay={200}>
-            {/* ✨ CHANGED: Unified Glass Panel Layout for Perfect Height Alignment */}
             <div className="flex flex-col lg:flex-row w-full bg-slate-900/40 backdrop-blur-xl border border-slate-800/80 rounded-3xl overflow-hidden shadow-2xl min-h-[400px]">
               
               {/* Left Column: Sidebar Tabs */}
@@ -687,7 +666,6 @@ export default function App() {
                     }`}
                   >
                     <div className={`transition-colors duration-300 ${activeSkillTab === idx ? 'text-indigo-400' : 'text-slate-500'}`}>
-                      {/* React.cloneElement lets us dynamically shrink the icons from the data array */}
                       {React.cloneElement(skill.icon, { size: 18 })}
                     </div>
                     <span className={`font-semibold tracking-wide transition-colors duration-300 text-[14px] ${activeSkillTab === idx ? 'text-indigo-100' : 'text-slate-400'}`}>
