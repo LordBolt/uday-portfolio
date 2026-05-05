@@ -42,84 +42,74 @@ const FadeInSection = ({ children, delay = 0, className = "" }) => {
 // ==========================================
 const portfolioItems = [
   {
-    id: 11, // NEW WEEKEND PROJECT
+    id: 11,
     title: "Mobile-First Microlearning",
     type: "course", 
-    source: "#", // Add your Storyline export link here later
-    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", // Placeholder mobile mockup
-    description: "A 9:16 aspect ratio Storyline build designed to mimic a native mobile app experience."
+    source: "https://lordbolt.github.io/course-storage/microlearning.html", 
+    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 1,
     title: "A Game in Storyline",
     type: "course", 
     source: "https://lordbolt.github.io/course-storage/Game_Example/story.html", 
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Game_Example.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Game_Example.jpg"
   },
   {
     id: 2,
     title: "DiSC Assessment Quiz",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/DiSC_Assessement_Test/story.html", 
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/DISC_Assessment.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/DISC_Assessment.jpg"
   },
   {
     id: 3,
     title: "Misc. videos",
     type: "video",
     source: "https://lordbolt.github.io/course-storage/Mix.mp4", 
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Cut.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Cut.jpg"
   },
   {
     id: 4,
     title: "5 Ways to Manage Distractions",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/5_Ways_to_Manage_Distractions/story.html",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Managing_Distractions.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Managing_Distractions.jpg"
   },
   {
     id: 6,
     title: "Scenario Based Activity",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/Self_Awareness_Scenario_Based_Activity/story.html",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Scenarios.jpg",
-    description: "Description and Thumbnail Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Scenarios.jpg"
   },
   {
     id: 7,
     title: "Mastering Emotional Intelligence",
     type: "video",
     source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/EQ.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/EQ.jpg"
   },
   {
     id: 8,
     title: "Animated Video",
     type: "video",
     source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Learning_Styles.jpg",
-    description: "Thumbnail Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Learning_Styles.jpg"
   },
   {
     id: 9,
     title: "Branching Course/Recap Content",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/Trusted_Advisor/story.html",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Trusted_Advisor.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Trusted_Advisor.jpg"
   },
   {
     id: 10,
     title: "Excel Cheat Sheet",
     type: "document",
     source: "https://lordbolt.github.io/course-storage/Excel_Cheat_Sheet.pdf", 
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Cheat_Sheet.jpg",
-    description: "Coming Soon!"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Cheat_Sheet.jpg"
   }
 ];
 
@@ -128,7 +118,7 @@ const portfolioItems = [
 // ==========================================
 const caseStudiesData = [
   {
-    id: 102,
+    id: 101,
     title: "Optimizing Storyline with JavaScript",
     tagline: "Bypassing native triggers for scalable, dynamic scoring.",
     thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
@@ -136,15 +126,11 @@ const caseStudiesData = [
       audience: "Corporate learners requiring complex, randomized assessments.",
       challenge: "Building complex scoring logic and dynamic feedback in Articulate Storyline traditionally requires hundreds of convoluted variables and triggers. This creates file bloat, lag, and makes future updates a maintenance nightmare.",
       solution: "Embedded custom JavaScript directly into the Storyline file to handle all math, arrays, and scoring logic invisibly in the background. The script processes user inputs and seamlessly returns localized feedback.",
-      impact: "The final course file is significantly lighter, completely scalable, and eliminated 'trigger-lag' for the end user.",
-      extraSection: {
-        heading: "The Technical Shift",
-        content: "Instead of clicking through endless trigger menus, writing 20 lines of JS allowed me to manipulate Storyline's native variables dynamically. This project cemented my belief in treating authoring tools as blank canvases rather than restrictive boxes."
-      }
+      impact: "Reduced QA testing and development time by over 60%. The final course file is significantly lighter, completely scalable, and eliminated 'trigger-lag' for the end user."
     }
   },
   {
-    id: 103,
+    id: 102,
     title: "AI-Assisted LXD Portfolio",
     tagline: "Designing a modern web experience using AI and React.",
     thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
@@ -156,15 +142,15 @@ const caseStudiesData = [
     }
   },
   {
-    id: 104,
-    title: "Mobile-First Microlearning",
-    tagline: "Breaking out of the 16:9 desktop constraint.",
+    id: 103,
+    title: "Native Mobile Microlearning",
+    tagline: "A swipe-based retail simulator built with vanilla web tech.",
     thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     caseStudy: {
-      audience: "Frontline and retail employees who consume training primarily on mobile devices.",
-      challenge: "Standard corporate eLearning is designed for desktop monitors. When accessed on mobile, the text becomes unreadable, buttons are too small to tap, and the horizontal layout forces awkward screen rotation.",
-      solution: "Built a custom 9:16 (portrait) Storyline module optimized entirely for mobile screens. Replaced the default player with a custom bottom-navigation bar and utilized large touch-targets and swipe mechanics.",
-      impact: "Proves an advanced capability in responsive Learning Experience Design, prioritizing the modern learner's device preferences and reducing interaction friction."
+      audience: "Deskless retail employees.",
+      challenge: "Standard SCORM courses are clunky on mobile. When accessed on a phone, text is unreadable, buttons are hard to tap, and the horizontal layout causes high friction for frontline workers.",
+      solution: "Bypassed traditional authoring tools entirely to build a lightweight, 'Tinder-style' swipe game using native HTML, CSS, and vanilla JS.",
+      impact: "Delivered a friction-free, app-like experience that loads instantly, proving advanced technical LXD capabilities outside the boundaries of typical eLearning software."
     }
   }
 ];
@@ -214,16 +200,23 @@ export default function App() {
   const mouseSpotlightRef = useRef(null);
 
   // ==========================================
-  // ✨ INTERACTIVE MOUSE SPOTLIGHT ✨
+  // ✨ OPTIMIZED MOUSE SPOTLIGHT ✨
   // ==========================================
   useEffect(() => {
+    let ticking = false;
     const handleMouseMove = (e) => {
-      if (mouseSpotlightRef.current) {
-        mouseSpotlightRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(79, 70, 229, 0.08), transparent 40%)`;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (mouseSpotlightRef.current) {
+            mouseSpotlightRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(79, 70, 229, 0.08), transparent 40%)`;
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
     
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
@@ -460,7 +453,7 @@ export default function App() {
             <div className="relative aspect-square w-full rounded-full border border-slate-700/50 p-2 bg-slate-900/50 shadow-2xl backdrop-blur-sm group">
               <img 
                 src="/profile.jpg" 
-                alt="Uday Patel" 
+                alt="Uday Patel"
                 className="rounded-full w-full h-full object-cover bg-slate-800 text-slate-500 text-sm flex items-center justify-center" 
               />
               {/* Subtle accent ring */}
@@ -515,7 +508,7 @@ export default function App() {
                   className="flex flex-col h-full bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 md:p-6 transition-all duration-500 hover:bg-slate-900/60 hover:-translate-y-2 hover:border-slate-700 hover:shadow-[0_8px_30px_rgba(79,70,229,0.15)]"
                 >
                   {/* Image Container */}
-                  <div className="w-full aspect-[16/9] relative rounded-2xl overflow-hidden bg-slate-950 mb-6 border border-slate-800/50">
+                  <div className="w-full aspect-[16/9] relative rounded-2xl overflow-hidden bg-slate-950 mb-4 border border-slate-800/50">
                     <img 
                       src={item.thumbnail} 
                       alt={item.title} 
@@ -533,10 +526,9 @@ export default function App() {
                     </div>
                   </div>
                   
-                  {/* Text Container */}
-                  <div className="flex flex-col flex-1">
-                    <h3 className="text-xl md:text-2xl font-bold text-white mb-3 leading-tight group-hover:text-indigo-300 transition-colors">{item.title}</h3>
-                    <p className="text-slate-400 text-[15px] leading-relaxed font-medium line-clamp-3">{item.description}</p>
+                  {/* Text Container - Centered vertically without description */}
+                  <div className="flex flex-col flex-1 justify-center">
+                    <h3 className="text-xl md:text-2xl font-bold text-white leading-tight group-hover:text-indigo-300 transition-colors">{item.title}</h3>
                   </div>
                 </div>
               </div>
@@ -550,7 +542,7 @@ export default function App() {
                   {/* DOM Manipulation handled via Ref for zero-render high performance */}
                   <div 
                     ref={progressBarRef}
-                    className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear"
+                    className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear w-0"
                     style={{ width: '2%' }}
                   ></div>
                 </div>
