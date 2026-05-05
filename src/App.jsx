@@ -42,13 +42,6 @@ const FadeInSection = ({ children, delay = 0, className = "" }) => {
 // ==========================================
 const portfolioItems = [
   {
-    id: 11,
-    title: "Mobile-First Microlearning",
-    type: "course", 
-    source: "https://lordbolt.github.io/course-storage/microlearning.html", 
-    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-  },
-  {
     id: 1,
     title: "A Game in Storyline",
     type: "course", 
@@ -75,6 +68,13 @@ const portfolioItems = [
     type: "course",
     source: "https://lordbolt.github.io/course-storage/5_Ways_to_Manage_Distractions/story.html",
     thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Managing_Distractions.jpg"
+  },
+    {
+    id: 11,
+    title: "Mobile-First Microlearning",
+    type: "course", 
+    source: "https://lordbolt.github.io/course-storage/microlearning.html", 
+    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
   },
   {
     id: 6,
