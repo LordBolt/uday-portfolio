@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Image as ImageIcon, BookOpen, X, Download, ExternalLink, Heart, ArrowRight, ChevronLeft, ChevronRight, PenTool, MonitorPlay, Palette, Sparkles, Mail, FileText } from 'lucide-react';
+import { Play, Image as ImageIcon, BookOpen, X, Download, ExternalLink, Heart, ArrowRight, ChevronLeft, ChevronRight, PenTool, MonitorPlay, Palette, Sparkles, Mail, FileText, Users, Target, Lightbulb, TrendingUp, MoveHorizontal, Server } from 'lucide-react';
 
 // ==========================================
 // 🛠️ ANIMATION COMPONENT 
@@ -42,76 +42,116 @@ const FadeInSection = ({ children, delay = 0, className = "" }) => {
 // ==========================================
 const portfolioItems = [
   {
+    id: 11,
+    title: "Mobile-First Microlearning",
+    type: "course", 
+    source: "https://lordbolt.github.io/course-storage/microlearning.html", 
+    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+  },
+  {
     id: 1,
     title: "A Game in Storyline",
     type: "course", 
     source: "https://lordbolt.github.io/course-storage/Game_Example/story.html", 
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Game_Example.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Game_Example.jpg"
   },
   {
     id: 2,
     title: "DiSC Assessment Quiz",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/DiSC_Assessement_Test/story.html", 
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/DISC_Assessment.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/DISC_Assessment.jpg"
   },
   {
     id: 3,
     title: "Misc. videos",
     type: "video",
     source: "https://lordbolt.github.io/course-storage/Mix.mp4", 
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Cut.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Cut.jpg"
   },
   {
     id: 4,
     title: "5 Ways to Manage Distractions",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/5_Ways_to_Manage_Distractions/story.html",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Managing_Distractions.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Managing_Distractions.jpg"
   },
   {
     id: 6,
     title: "Scenario Based Activity",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/Self_Awareness_Scenario_Based_Activity/story.html",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Scenarios.jpg",
-    description: "Description and Thumbnail Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Scenarios.jpg"
   },
   {
     id: 7,
     title: "Mastering Emotional Intelligence",
     type: "video",
     source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/EQ.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/EQ.jpg"
   },
   {
     id: 8,
     title: "Animated Video",
     type: "video",
     source: "https://lordbolt.github.io/course-storage/Animated_Video.mp4",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Learning_Styles.jpg",
-    description: "Thumbnail Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Learning_Styles.jpg"
   },
   {
     id: 9,
     title: "Branching Course/Recap Content",
     type: "course",
     source: "https://lordbolt.github.io/course-storage/Trusted_Advisor/story.html",
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Trusted_Advisor.jpg",
-    description: "Description Coming Soon"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Trusted_Advisor.jpg"
   },
   {
     id: 10,
     title: "Excel Cheat Sheet",
     type: "document",
     source: "https://lordbolt.github.io/course-storage/Excel_Cheat_Sheet.pdf", 
-    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Cheat_Sheet.jpg",
-    description: "Coming Soon!"
+    thumbnail: "https://lordbolt.github.io/course-storage/Thumbnails/Cheat_Sheet.jpg"
+  }
+];
+
+// ==========================================
+// 📝 CASE STUDIES DATA 
+// ==========================================
+const caseStudiesData = [
+  {
+    id: 101,
+    title: "Optimizing Storyline with JavaScript",
+    tagline: "Bypassing native triggers for scalable, dynamic scoring.",
+    thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    caseStudy: {
+      audience: "Corporate learners requiring complex, randomized assessments.",
+      challenge: "Building complex scoring logic and dynamic feedback in Articulate Storyline traditionally requires hundreds of convoluted variables and triggers. This creates file bloat, lag, and makes future updates a maintenance nightmare.",
+      solution: "Embedded custom JavaScript directly into the Storyline file to handle all math, arrays, and scoring logic invisibly in the background. The script processes user inputs and seamlessly returns localized feedback.",
+      impact: "The final course file is significantly lighter, completely scalable, and eliminated 'trigger-lag' for the end user."
+    }
+  },
+  {
+    id: 102,
+    title: "AI-Assisted LXD Portfolio",
+    tagline: "Designing a modern web experience using AI and React.",
+    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    caseStudy: {
+      audience: "Hiring managers, recruiters, and Learning Experience Design peers.",
+      challenge: "Standard ID portfolios rely on restrictive, templated builders (like Wix or Google Sites) that fail to demonstrate an understanding of modern UI/UX design, accessibility, and technical adaptability.",
+      solution: "Architected a custom, responsive web application from scratch. I utilized advanced prompting workflows alongside Large Language Models to rapidly prototype, debug, and deploy a React/Tailwind frontend.",
+      impact: "Showcases a deep understanding of modern web technologies, aesthetic layout principles, and the ability to leverage AI as a powerful co-pilot to multiply development efficiency.",
+    }
+  },
+  {
+    id: 103,
+    title: "Native Mobile Microlearning",
+    tagline: "A swipe-based retail simulator built with vanilla web tech.",
+    thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    caseStudy: {
+      audience: "Deskless retail employees.",
+      challenge: "Standard SCORM courses are clunky on mobile. When accessed on a phone, text is unreadable, buttons are hard to tap, and the horizontal layout causes high friction for frontline workers.",
+      solution: "Bypassed traditional authoring tools entirely to build a lightweight, 'Tinder-style' swipe game using native HTML, CSS, and vanilla JS.",
+      impact: "Delivered a friction-free, app-like experience that loads instantly, proving advanced technical LXD capabilities outside the boundaries of typical eLearning software."
+    }
   }
 ];
 
@@ -120,68 +160,120 @@ const portfolioItems = [
 // ==========================================
 const skills = [
   {
-    category: "Instructional Design",
-    icon: <PenTool size={24} className="text-emerald-400" />,
-    gradient: "from-emerald-500/10 to-teal-500/5",
-    dotColor: "bg-emerald-400 text-emerald-400",
-    borderGlow: "group-hover:border-emerald-500/40",
-    items: ["Curriculum Design", "Storyboarding", "Learning Experience Design", "Scenario-Based Learning", "Blended Learning"]
+    category: "Instructional Design & Strategy",
+    icon: <PenTool size={22} />,
+    items: ["Customer & Product Education", "Learning Experience Design (LXD)", "Curriculum & Storyboarding", "Scenario & Interactive Learning", "Blended Learning (ILT, VILT, WBT)", "UI/UX Flaw Identification"]
   },
   {
-    category: "eLearning Tools",
-    icon: <MonitorPlay size={24} className="text-amber-400" />,
-    gradient: "from-amber-500/10 to-orange-500/5",
-    dotColor: "bg-amber-400 text-amber-400",
-    borderGlow: "group-hover:border-amber-500/40",
-    items: ["Articulate Storyline", "Articulate Rise", "Camtasia", "SCORM Integrations", "Moodle LMS"]
+    category: "Course Authoring & Media",
+    icon: <MonitorPlay size={22} />,
+    items: ["Articulate Storyline 360", "Adobe After Effects", "Articulate Rise 360", "Adobe Premiere Pro", "SCORM Development", "Adobe Audition", "Camtasia", "Adobe Photoshop", "Canva", "Adobe Illustrator"]
   },
   {
-    category: "Design & Media",
-    icon: <Palette size={24} className="text-violet-400" />,
-    gradient: "from-violet-500/10 to-fuchsia-500/5",
-    dotColor: "bg-violet-400 text-violet-400",
-    borderGlow: "group-hover:border-violet-500/40",
-    items: ["Adobe After Effects", "Adobe Premiere Pro", "Adobe Audition", "Adobe Photoshop", "Adobe Illustrator", "Canva"]
+    category: "AI Content Creation",
+    icon: <Sparkles size={22} />,
+    items: ["AI Topic Analysis & Structuring", "Generate Storyboards & Scripts", "Iterative Enhancement Workflows", "Prompt Engineering & AI Ideation"]
   },
   {
-    category: "AI Content Dev",
-    icon: <Sparkles size={24} className="text-indigo-400" />,
-    gradient: "from-indigo-500/10 to-blue-500/5",
-    dotColor: "bg-indigo-400 text-indigo-400",
-    borderGlow: "group-hover:border-indigo-500/40",
-    items: ["AI Storyboarding", "Scenario Generation", "Content Simplification", "Iterative Prompting", "Workflow Automation"]
+    category: "LMS & Learning Tech",
+    icon: <Server size={22} />,
+    items: ["Moodle LMS Administration", "Course Creation & User Management", "Troubleshooting & Reporting", "LMS Optimization"]
   }
 ];
 
 export default function App() {
   const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSkillTab, setActiveSkillTab] = useState(0); 
+  
+  // Conditional UI State
+  const [showProjectScroll, setShowProjectScroll] = useState(false);
+  const [showCaseStudyScroll, setShowCaseStudyScroll] = useState(false);
   
   // Performance Refs
   const scrollRef = useRef(null);
   const progressBarRef = useRef(null);
+  const caseStudyScrollRef = useRef(null);
+  const caseStudyProgressBarRef = useRef(null);
+  const mouseSpotlightRef = useRef(null);
 
-  // Lock body scroll securely
+  // ==========================================
+  // ✨ OPTIMIZED MOUSE SPOTLIGHT ✨
+  // ==========================================
   useEffect(() => {
-    if (selectedItem) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [selectedItem]);
+    let ticking = false;
+    const handleMouseMove = (e) => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (mouseSpotlightRef.current) {
+            mouseSpotlightRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(79, 70, 229, 0.08), transparent 40%)`;
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
 
-  const closeModal = () => setSelectedItem(null);
+  // ==========================================
+  // ✨ CONDITIONAL SCROLL DETECTION ✨
+  // ==========================================
+  useEffect(() => {
+    const checkScrollable = () => {
+      if (scrollRef.current) {
+        setShowProjectScroll(scrollRef.current.scrollWidth > scrollRef.current.clientWidth);
+      }
+      if (caseStudyScrollRef.current) {
+        setShowCaseStudyScroll(caseStudyScrollRef.current.scrollWidth > caseStudyScrollRef.current.clientWidth);
+      }
+    };
+
+    setTimeout(checkScrollable, 150); 
+    window.addEventListener('resize', checkScrollable);
+    return () => window.removeEventListener('resize', checkScrollable);
+  }, []);
+
+  // ==========================================
+  // ✨ THE ANTI-JUMP SCROLL LOCK ✨
+  // ==========================================
+  useEffect(() => {
+    if (selectedItem || selectedCaseStudy) {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    } else {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      document.body.style.paddingRight = '0px';
+    }
+    return () => { 
+      document.body.style.overflow = ''; 
+      document.documentElement.style.overflow = '';
+      document.body.style.paddingRight = '0px';
+    };
+  }, [selectedItem, selectedCaseStudy]);
+
+  const closeModal = () => {
+    setSelectedItem(null);
+    setSelectedCaseStudy(null);
+  };
+  
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
-  // High-performance scroll tracking for progress bar (0 React Renders)
+  // High-performance scroll tracking for Projects
   const handleScroll = () => {
     if (scrollRef.current && progressBarRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
       if (scrollWidth === clientWidth) return;
       
       const progress = (scrollLeft / (scrollWidth - clientWidth)) * 100;
-      progressBarRef.current.style.width = `${progress}%`;
+      progressBarRef.current.style.width = `${Math.max(2, progress)}%`;
     }
   };
 
@@ -192,9 +284,26 @@ export default function App() {
     if (scrollRef.current) scrollRef.current.scrollBy({ left: 400, behavior: 'smooth' });
   };
 
+  // High-performance scroll tracking for Case Studies
+  const handleCaseStudyScroll = () => {
+    if (caseStudyScrollRef.current && caseStudyProgressBarRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = caseStudyScrollRef.current;
+      if (scrollWidth === clientWidth) return;
+      
+      const progress = (scrollLeft / (scrollWidth - clientWidth)) * 100;
+      caseStudyProgressBarRef.current.style.width = `${Math.max(2, progress)}%`;
+    }
+  };
+
+  const scrollCaseStudyLeft = () => {
+    if (caseStudyScrollRef.current) caseStudyScrollRef.current.scrollBy({ left: -350, behavior: 'smooth' });
+  };
+  const scrollCaseStudyRight = () => {
+    if (caseStudyScrollRef.current) caseStudyScrollRef.current.scrollBy({ left: 350, behavior: 'smooth' });
+  };
+
   // Safe Observers & Global Window Scroll Tracker
   useEffect(() => {
-    // 1. Tracks which section is currently active for the nav highlight
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -206,13 +315,11 @@ export default function App() {
     const sections = document.querySelectorAll('section[id]');
     sections.forEach((section) => observer.observe(section));
 
-    // 2. Tracks global scroll to trigger the dynamic frosted nav bar
     const handleWindowScroll = () => {
       setIsScrolled(window.scrollY > 40);
     };
     window.addEventListener('scroll', handleWindowScroll);
 
-    // Cleanup
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', handleWindowScroll);
@@ -222,45 +329,43 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#030712] text-slate-300 relative overflow-x-hidden font-jakarta flex flex-col">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
         .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        ::-webkit-scrollbar {
+          width: 8px;
+          height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+          background: #030712; 
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #1e293b; 
+          border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #334155; 
+        }
+
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         html, body { overflow-x: hidden; margin: 0; padding: 0; }
         
-        /* Premium Background Dot Grid */
         .bg-dots {
           background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
           background-size: 32px 32px;
         }
-
-        /* Fluid Mesh Gradient Blobs */
-        @keyframes blob {
-          0% { transform: translate(0px, 0px) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-          100% { transform: translate(0px, 0px) scale(1); }
-        }
-        .animate-blob { 
-          animation: blob 25s infinite ease-in-out; 
-          will-change: transform;
-        }
-        .animation-delay-2000 { animation-delay: 2s; }
-        .animation-delay-4000 { animation-delay: 4s; }
       `}</style>
       
       {/* ==========================================
-          BACKGROUND LAYER (Animated Dots & Glows)
+          BACKGROUND LAYER
           ========================================== */}
       <div className="fixed inset-0 z-0 pointer-events-none bg-[#030712]">
         <div className="absolute inset-0 bg-dots"></div>
-        {/* Vignette overlay to fade out dots naturally */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030712]/40 to-[#030712]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030712]/60 to-[#030712]"></div>
         
-        {/* Visible Floating Mesh Blobs */}
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-600/20 blur-[100px] animate-blob mix-blend-screen"></div>
-        <div className="absolute top-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/20 blur-[100px] animate-blob animation-delay-2000 mix-blend-screen"></div>
-        <div className="absolute bottom-[-20%] left-[20%] w-[50%] h-[50%] rounded-full bg-violet-600/20 blur-[100px] animate-blob animation-delay-4000 mix-blend-screen"></div>
+        {/* Invisible Spotlight tracking the user's cursor */}
+        <div ref={mouseSpotlightRef} className="absolute inset-0 transition-opacity duration-300"></div>
       </div>
 
       {/* ==========================================
@@ -275,6 +380,7 @@ export default function App() {
       >
         <button onClick={() => scrollTo('home')} className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeSection === 'home' ? 'bg-slate-700 text-white shadow-md' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}>Home</button>
         <button onClick={() => scrollTo('projects')} className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeSection === 'projects' ? 'bg-slate-700 text-white shadow-md' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}>Projects</button>
+        <button onClick={() => scrollTo('casestudies')} className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeSection === 'casestudies' ? 'bg-slate-700 text-white shadow-md' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}>Case Studies</button>
         <button onClick={() => scrollTo('skills')} className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeSection === 'skills' ? 'bg-slate-700 text-white shadow-md' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}>Skills</button>
       </div>
 
@@ -284,25 +390,25 @@ export default function App() {
         {/* ==========================================
             HERO SECTION
             ========================================== */}
-        <section id="home" className="pt-32 pb-24 px-6 max-w-6xl mx-auto flex flex-col items-center justify-center text-center min-h-screen">
-          <div className="space-y-8 max-w-4xl">
+        <section id="home" className="pt-32 pb-24 px-6 max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center justify-center min-h-screen gap-12 md:gap-8 relative z-10">
+          
+          {/* Left Text Block */}
+          <div className="space-y-8 flex-1 w-full max-w-2xl text-center md:text-left">
             <FadeInSection delay={0}>
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-[1.1] tracking-tight">
-                Crafting impactful <br className="hidden md:block" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-violet-400 to-blue-400">
-                  learning journeys.
-                </span>
+                Translating complexity <br className="hidden lg:block" /> 
+                into <span className="text-indigo-400">clarity.</span>
               </h1>
             </FadeInSection>
             
             <FadeInSection delay={200}>
-              <p className="text-lg md:text-xl text-slate-400 leading-relaxed max-w-2xl mx-auto font-medium">
-                Bridging the gap between complex systems and human performance through strategic, learner-first design architecture.
+              <p className="text-lg md:text-xl text-slate-400 leading-relaxed max-w-xl mx-auto md:mx-0 font-light text-balance">
+                Hi, I'm Uday. I design <span className="text-white font-medium">end-to-end learning solutions</span>. By blending <span className="text-indigo-400 font-medium">adult learning theories</span> with <span className="text-sky-400 font-medium">premium multimedia</span>, I translate complex concepts into intuitive and engaging training programs.
               </p>
             </FadeInSection>
             
             <FadeInSection delay={400}>
-              <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-4">
                 <button 
                   onClick={() => scrollTo('projects')} 
                   className="px-8 py-3.5 bg-white text-slate-950 font-bold rounded-full hover:bg-slate-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all flex items-center gap-2"
@@ -341,6 +447,20 @@ export default function App() {
               </div>
             </FadeInSection>
           </div>
+
+          {/* Right Portrait Block */}
+          <FadeInSection delay={300} className="flex-1 flex justify-center md:justify-end w-full max-w-[280px] sm:max-w-[320px] md:max-w-md">
+            <div className="relative aspect-square w-full rounded-full border border-slate-700/50 p-2 bg-slate-900/50 shadow-2xl backdrop-blur-sm group">
+              <img 
+                src="/profile.jpg" 
+                alt="Uday Patel"
+                className="rounded-full w-full h-full object-cover bg-slate-800 text-slate-500 text-sm flex items-center justify-center" 
+              />
+              {/* Subtle accent ring */}
+              <div className="absolute inset-0 rounded-full border border-indigo-500/20 shadow-[0_0_30px_rgba(79,70,229,0.1)] pointer-events-none transition-all duration-500 group-hover:border-indigo-400/40"></div>
+            </div>
+          </FadeInSection>
+
         </section>
 
         {/* ==========================================
@@ -354,49 +474,46 @@ export default function App() {
                 <p className="text-slate-400 max-w-2xl text-lg font-medium text-left">A curated selection of interactive modules, videos, and design architecture.</p>
               </div>
               
-              {/* Navigation Arrows */}
-              <div className="flex items-center gap-3 mt-2 md:mt-0">
-                <button 
-                  onClick={scrollLeft}
-                  className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg"
-                >
-                  <ChevronLeft size={24} />
-                </button>
-                <button 
-                  onClick={scrollRight}
-                  className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg"
-                >
-                  <ChevronRight size={24} />
-                </button>
-              </div>
+              {/* Responsive Navigation Arrows / Swipe Indicator - conditionally rendered */}
+              {showProjectScroll && (
+                <div className="flex items-center gap-3 mt-2 md:mt-0">
+                  <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
+                    <button onClick={scrollLeft} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                      <ChevronLeft size={24} />
+                    </button>
+                    <button onClick={scrollRight} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                      <ChevronRight size={24} />
+                    </button>
+                  </div>
+                  <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-slate-500 text-sm font-medium">
+                    <MoveHorizontal size={16} className="animate-pulse text-indigo-400" /> Swipe
+                  </div>
+                </div>
+              )}
             </div>
           </FadeInSection>
           
           <div 
             ref={scrollRef}
             onScroll={handleScroll}
-            className="flex overflow-x-auto gap-6 md:gap-8 px-6 md:px-12 xl:px-[calc((100%-1152px)/2)] snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth"
+            className={`flex overflow-x-auto gap-6 md:gap-8 px-6 md:px-12 xl:px-[calc((100%-1152px)/2)] snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth ${!showProjectScroll && 'md:justify-center xl:justify-start'}`}
           >
-            {portfolioItems.map((item, index) => (
-              <FadeInSection 
+            {portfolioItems.map((item) => (
+              <div 
                 key={item.id} 
-                delay={index * 150} 
                 className="w-[85vw] md:w-[24rem] lg:w-[28rem] shrink-0 snap-center flex flex-col group cursor-pointer"
               >
-                {/* NEW BOX WRAPPER 
-                  Wraps the image and text in a beautiful glassmorphic card 
-                */}
                 <div 
                   onClick={() => setSelectedItem(item)}
                   className="flex flex-col h-full bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 md:p-6 transition-all duration-500 hover:bg-slate-900/60 hover:-translate-y-2 hover:border-slate-700 hover:shadow-[0_8px_30px_rgba(79,70,229,0.15)]"
                 >
                   {/* Image Container */}
-                  <div className="w-full aspect-[16/9] relative rounded-2xl overflow-hidden bg-slate-950 mb-6">
+                  <div className="w-full aspect-[16/9] relative rounded-2xl overflow-hidden bg-slate-950 mb-4 border border-slate-800/50">
                     <img 
                       src={item.thumbnail} 
                       alt={item.title} 
                       loading="lazy"
-                      className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                      className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-80"></div>
                     
@@ -409,78 +526,168 @@ export default function App() {
                     </div>
                   </div>
                   
-                  {/* Text Container */}
-                  <div className="flex flex-col flex-1">
-                    <h3 className="text-xl md:text-2xl font-bold text-white mb-3 leading-tight group-hover:text-indigo-300 transition-colors">{item.title}</h3>
-                    <p className="text-slate-400 text-[15px] leading-relaxed font-medium line-clamp-3">{item.description}</p>
+                  {/* Text Container - Centered vertically without description */}
+                  <div className="flex flex-col flex-1 justify-center">
+                    <h3 className="text-xl md:text-2xl font-bold text-white leading-tight group-hover:text-indigo-300 transition-colors">{item.title}</h3>
                   </div>
                 </div>
-              </FadeInSection>
+              </div>
             ))}
           </div>
 
-          <FadeInSection delay={400}>
-            <div className="max-w-6xl mx-auto px-6 mt-4 flex justify-center">
-              <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
-                {/* DOM Manipulation handled via Ref for zero-render high performance */}
-                <div 
-                  ref={progressBarRef}
-                  className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear w-0"
-                ></div>
+          {showProjectScroll && (
+            <FadeInSection delay={400}>
+              <div className="max-w-6xl mx-auto px-6 mt-4 flex justify-center">
+                <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
+                  {/* DOM Manipulation handled via Ref for zero-render high performance */}
+                  <div 
+                    ref={progressBarRef}
+                    className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear w-0"
+                    style={{ width: '2%' }}
+                  ></div>
+                </div>
               </div>
-            </div>
-          </FadeInSection>
+            </FadeInSection>
+          )}
         </section>
 
         {/* ==========================================
-            SKILLS SECTION 
+            CASE STUDIES SECTION
+            ========================================== */}
+        <section id="casestudies" className="py-24 px-6 max-w-6xl mx-auto w-full relative z-10">
+          <FadeInSection delay={0}>
+            <div className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="text-left w-full">
+                <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">Case Studies</h2>
+                <p className="text-slate-400 max-w-2xl text-lg font-medium">Deep dives into learning strategy, problem solving, and business impact.</p>
+              </div>
+              
+              {/* Responsive Navigation Arrows / Swipe Indicator */}
+              {showCaseStudyScroll && (
+                <div className="flex items-center gap-3 mt-2 md:mt-0">
+                  <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
+                    <button onClick={scrollCaseStudyLeft} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                      <ChevronLeft size={24} />
+                    </button>
+                    <button onClick={scrollCaseStudyRight} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                      <ChevronRight size={24} />
+                    </button>
+                  </div>
+                  <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-slate-500 text-sm font-medium">
+                    <MoveHorizontal size={16} className="animate-pulse text-indigo-400" /> Swipe
+                  </div>
+                </div>
+              )}
+            </div>
+          </FadeInSection>
+
+          <div 
+            ref={caseStudyScrollRef}
+            onScroll={handleCaseStudyScroll}
+            className={`flex overflow-x-auto gap-6 md:gap-8 snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth ${!showCaseStudyScroll && 'md:justify-center xl:justify-start'}`}
+          >
+            {caseStudiesData.map((study) => (
+              <div key={study.id} className="w-[85vw] md:w-[20rem] lg:w-[22rem] shrink-0 snap-center">
+                <div 
+                  onClick={() => setSelectedCaseStudy(study)}
+                  className="group relative flex flex-col h-full bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-[2rem] overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:border-slate-600 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] aspect-[4/5] min-h-[400px]"
+                >
+                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-3/4 h-20 bg-indigo-500/30 blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                  <img 
+                    src={study.thumbnail} 
+                    alt={study.title} 
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-all duration-500 group-hover:scale-105"
+                  />
+                  
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#030712]/10 via-[#030712]/50 to-[#030712]/95"></div>
+
+                  <div className="relative z-10 flex flex-col justify-end h-full p-8">
+                    <h3 className="text-2xl font-extrabold text-white mb-2 leading-tight group-hover:text-indigo-300 transition-colors">{study.title}</h3>
+                    <p className="text-slate-400 text-sm font-medium leading-relaxed line-clamp-3">{study.tagline}</p>
+                    
+                    <div className="mt-6 flex items-center text-xs font-bold uppercase tracking-wider text-indigo-400 group-hover:text-indigo-300 transition-colors">
+                      Read Case Study <ArrowRight size={14} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {showCaseStudyScroll && (
+            <FadeInSection delay={400}>
+              <div className="max-w-6xl mx-auto mt-4 flex justify-center">
+                <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
+                  <div 
+                    ref={caseStudyProgressBarRef}
+                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-75 ease-linear w-0"
+                    style={{ width: '2%' }}
+                  ></div>
+                </div>
+              </div>
+            </FadeInSection>
+          )}
+        </section>
+
+        {/* ==========================================
+            SKILLS SECTION (Interactive Tab Dashboard)
             ========================================== */}
         <section id="skills" className="py-24 px-6 max-w-6xl mx-auto">
           <FadeInSection delay={0}>
-            <div className="mb-16 md:mb-20 text-center md:text-left">
+            <div className="mb-12 text-center md:text-left">
               <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">Technical Arsenal</h2>
               <p className="text-slate-400 max-w-2xl text-lg font-medium">The software, methodologies, and tools I use to build experiences.</p>
             </div>
           </FadeInSection>
           
-          {/* Grid without items-start enforces completely equal card heights */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {skills.map((skill, idx) => (
-              <FadeInSection key={idx} delay={idx * 150}>
-                <div 
-                  className={`group relative overflow-hidden rounded-3xl bg-slate-900/40 backdrop-blur-xl border border-slate-800 shadow-xl p-8 md:p-10 transition-all duration-500 hover:bg-slate-900/60 hover:-translate-y-1 ${skill.borderGlow} flex flex-col h-full`}
-                >
-                  {/* Subtle Glowing Background */}
-                  <div className={`absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br ${skill.gradient} rounded-full blur-[80px] opacity-30 group-hover:opacity-70 transition-opacity duration-700 pointer-events-none`}></div>
-                  
-                  <div className="relative z-10 flex flex-col h-full">
-                    {/* High Contrast Header */}
-                    <div className="flex items-center gap-5 mb-8">
-                      <div className="w-14 h-14 rounded-2xl bg-slate-950/80 border border-slate-700/50 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-500 shrink-0">
-                        {skill.icon}
-                      </div>
-                      <h3 className="text-2xl font-extrabold text-white tracking-tight drop-shadow-sm">{skill.category}</h3>
+          <FadeInSection delay={200}>
+            <div className="flex flex-col lg:flex-row w-full bg-slate-900/40 backdrop-blur-xl border border-slate-800/80 rounded-3xl overflow-hidden shadow-2xl min-h-[400px]">
+              
+              {/* Left Column: Sidebar Tabs */}
+              <div className="w-full lg:w-[380px] shrink-0 bg-slate-900/80 border-b lg:border-b-0 lg:border-r border-slate-800/80 p-4 lg:p-6 flex flex-row lg:flex-col lg:justify-center gap-2 overflow-x-auto hide-scrollbar snap-x relative z-20">
+                {skills.map((skill, idx) => (
+                  <button 
+                    key={idx}
+                    onClick={() => setActiveSkillTab(idx)}
+                    className={`w-full flex items-center gap-3 p-3 lg:p-4 rounded-xl transition-all duration-300 snap-start whitespace-nowrap text-left border focus:outline-none ${
+                      activeSkillTab === idx 
+                      ? 'bg-indigo-500/10 border-indigo-500/30 shadow-[0_0_15px_rgba(79,70,229,0.05)]' 
+                      : 'border-transparent hover:bg-slate-800/50 hover:border-slate-700/50'
+                    }`}
+                  >
+                    <div className={`transition-colors duration-300 ${activeSkillTab === idx ? 'text-indigo-400' : 'text-slate-500'}`}>
+                      {React.cloneElement(skill.icon, { size: 18 })}
                     </div>
-                    
-                    {/* Inner Responsive 2-Column Grid completely fills horizontal empty space */}
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-4">
-                      {skill.items.map((item, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          {/* Glowing Spec Dot */}
-                          <div className={`w-1.5 h-1.5 rounded-full ${skill.dotColor} shadow-[0_0_8px_currentColor] opacity-80 shrink-0 mt-2`}></div>
-                          
-                          {/* Sub-item text */}
-                          <span className="text-left text-slate-400 text-[15px] leading-snug font-medium group-hover:text-slate-200 transition-colors">
-                            {item}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                    <span className={`font-semibold tracking-wide transition-colors duration-300 text-[14px] ${activeSkillTab === idx ? 'text-indigo-100' : 'text-slate-400'}`}>
+                      {skill.category}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Right Column: Active Content Window */}
+              <div className="w-full flex-1 p-8 lg:p-12 flex flex-col justify-center relative overflow-hidden bg-[#030712]/20">
+                
+                {/* Decorative background glow for the active window */}
+                <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none transition-all duration-700"></div>
+                
+                {/* Two-column structural list */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-10 relative z-10">
+                  {skills[activeSkillTab].items.map((item, i) => (
+                    <div key={i} className="flex items-start gap-3.5 group">
+                      <div className="mt-2 w-1.5 h-1.5 rounded-full bg-indigo-500 opacity-80 shrink-0 group-hover:scale-150 group-hover:bg-sky-400 transition-all duration-300"></div>
+                      <span className="text-slate-300 font-medium text-[14px] lg:text-[15px] leading-relaxed group-hover:text-slate-100 transition-colors">
+                        {item}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-              </FadeInSection>
-            ))}
-          </div>
+                
+              </div>
+            </div>
+          </FadeInSection>
         </section>
 
       </div>
@@ -497,7 +704,7 @@ export default function App() {
       </footer>
 
       {/* ==========================================
-          MODAL SYSTEM (Secure Media Rendering)
+          MODAL 1: MEDIA VIEWER
           ========================================== */}
       {selectedItem && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 md:p-10 font-jakarta">
@@ -521,7 +728,6 @@ export default function App() {
             </div>
 
             <div className="flex-1 bg-[#030712] overflow-hidden flex items-center justify-center relative">
-              {/* ✨ CHANGED: Added 'document' to this condition so PDFs load in the iframe ✨ */}
               {(selectedItem.type === 'course' || selectedItem.type === 'video' || selectedItem.type === 'document') && (
                 <iframe 
                   src={selectedItem.source} 
@@ -541,7 +747,6 @@ export default function App() {
               )}
             </div>
             
-            {/* ✨ CHANGED: Added 'document' so users can open PDFs in a full screen tab ✨ */}
             {(selectedItem.type === 'course' || selectedItem.type === 'document') && (
                <div className="p-5 bg-slate-900 border-t border-slate-800 text-center">
                  <a 
@@ -554,6 +759,132 @@ export default function App() {
                  </a>
                </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* ==========================================
+          MODAL 2: CASE STUDY SIDE SHEET 
+          ========================================== */}
+      {selectedCaseStudy && (
+        <div className="fixed inset-0 z-[70] flex justify-end font-jakarta">
+          <div 
+            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-300" 
+            onClick={closeModal}
+          ></div>
+          
+          <div className="relative w-full md:w-[600px] lg:w-[700px] h-full bg-slate-900 border-l border-slate-700 shadow-2xl flex flex-col animate-in slide-in-from-right duration-500 overflow-hidden">
+            
+            <button 
+              onClick={closeModal} 
+              className="absolute top-6 right-6 z-20 p-3 bg-slate-900/80 backdrop-blur-md text-slate-300 hover:text-white hover:bg-slate-800 rounded-full transition-all border border-slate-700 shadow-lg hover:scale-105"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="flex-1 overflow-y-auto hide-scrollbar">
+              
+              <div className="w-full h-64 md:h-80 relative bg-[#030712]">
+                <img 
+                  src={selectedCaseStudy.thumbnail} 
+                  alt={selectedCaseStudy.title} 
+                  className="w-full h-full object-cover opacity-80"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+              </div>
+
+              <div className="px-8 md:px-12 pb-24 -mt-16 relative z-10">
+                
+                <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-12 leading-tight drop-shadow-md">
+                  {selectedCaseStudy.title}
+                </h2>
+
+                <div className="space-y-12">
+                  
+                  {/* The Audience */}
+                  {selectedCaseStudy.caseStudy.audience && (
+                    <div className="relative pl-6 border-l-2 border-blue-500/50">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-blue-400 border border-blue-500/50">
+                        <Users size={18} />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">The Audience</h3>
+                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.audience}</p>
+                    </div>
+                  )}
+
+                  {/* The Challenge */}
+                  {selectedCaseStudy.caseStudy.challenge && (
+                    <div className="relative pl-6 border-l-2 border-amber-500/50">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-amber-400 border border-amber-500/50">
+                        <Target size={18} />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">The Challenge</h3>
+                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.challenge}</p>
+                    </div>
+                  )}
+
+                  {/* The Solution */}
+                  {selectedCaseStudy.caseStudy.solution && (
+                    <div className="relative pl-6 border-l-2 border-emerald-500/50">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-emerald-400 border border-emerald-500/50">
+                        <Lightbulb size={18} />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">The Solution</h3>
+                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.solution}</p>
+                    </div>
+                  )}
+
+                  {/* The Impact */}
+                  {selectedCaseStudy.caseStudy.impact && (
+                    <div className="relative pl-6 border-l-2 border-indigo-500/50">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-indigo-400 border border-indigo-500/50">
+                        <TrendingUp size={18} />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">The Impact</h3>
+                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.impact}</p>
+                    </div>
+                  )}
+
+                  {/* ✨ OPTIONAL EXTRA SECTION */}
+                  {selectedCaseStudy.caseStudy.extraSection && (
+                    <div className="relative pl-6 border-l-2 border-fuchsia-500/50">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-fuchsia-400 border border-fuchsia-500/50">
+                        <FileText size={18} />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">
+                        {selectedCaseStudy.caseStudy.extraSection.heading}
+                      </h3>
+                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">
+                        {selectedCaseStudy.caseStudy.extraSection.content}
+                      </p>
+                    </div>
+                  )}
+
+                </div>
+
+                {/* Optional Gallery Section */}
+                {selectedCaseStudy.caseStudy.gallery && selectedCaseStudy.caseStudy.gallery.length > 0 && (
+                  <div className="mt-16 pt-12 border-t border-slate-800">
+                    <h3 className="text-xl font-bold text-white mb-6 tracking-tight flex items-center gap-2">
+                      <ImageIcon size={20} className="text-slate-400" /> Project Gallery
+                    </h3>
+                    <div className="flex flex-col gap-6">
+                      {selectedCaseStudy.caseStudy.gallery.map((img, i) => (
+                        <img 
+                          key={i} 
+                          src={img} 
+                          alt={`Gallery image ${i + 1}`} 
+                          className="w-full rounded-xl border border-slate-800 shadow-lg object-cover"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+                
+              </div>
+            </div>
+            
+            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-slate-900 to-transparent pointer-events-none"></div>
           </div>
         </div>
       )}
