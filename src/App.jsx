@@ -126,7 +126,7 @@ const caseStudiesData = [
       audience: "Corporate learners requiring complex, randomized assessments.",
       challenge: "Building complex scoring logic and dynamic feedback in Articulate Storyline traditionally requires hundreds of convoluted variables and triggers. This creates file bloat, lag, and makes future updates a maintenance nightmare.",
       solution: "Embedded custom JavaScript directly into the Storyline file to handle all math, arrays, and scoring logic invisibly in the background. The script processes user inputs and seamlessly returns localized feedback.",
-      impact: "Reduced QA testing and development time by over 60%. The final course file is significantly lighter, completely scalable, and eliminated 'trigger-lag' for the end user."
+      impact: "The final course file is significantly lighter, completely scalable, and eliminated 'trigger-lag' for the end user."
     }
   },
   {
