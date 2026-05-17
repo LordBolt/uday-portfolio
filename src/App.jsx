@@ -1,15 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Image as ImageIcon, BookOpen, X, Download, ExternalLink, Heart, ArrowRight, ChevronLeft, ChevronRight, PenTool, MonitorPlay, Palette, Sparkles, Mail, FileText, Users, Target, Lightbulb, TrendingUp, MoveHorizontal, Server } from 'lucide-react';
+import { Play, Image as ImageIcon, BookOpen, X, Download, ExternalLink, Heart, ArrowRight, ChevronLeft, ChevronRight, PenTool, MonitorPlay, Sparkles, Mail, FileText, Users, Target, Lightbulb, TrendingUp, MoveHorizontal } from 'lucide-react';
 
 // ==========================================
 // 🛠️ ANIMATION COMPONENT 
 // Memory-optimized intersection observer
 // ==========================================
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const FadeInSection = ({ children, delay = 0, className = "" }) => {
-  const [isVisible, setVisible] = useState(false);
+  const [isVisible, setVisible] = useState(prefersReducedMotion);
   const domRef = useRef();
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -27,7 +32,7 @@ const FadeInSection = ({ children, delay = 0, className = "" }) => {
   return (
     <div
       ref={domRef}
-      className={`transition-all duration-1000 ease-out ${
+      className={`transition-[opacity,transform] duration-1000 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
@@ -126,7 +131,11 @@ const caseStudiesData = [
       audience: "Corporate learners requiring complex, randomized assessments.",
       challenge: "Building complex scoring logic and dynamic feedback in Articulate Storyline traditionally requires hundreds of convoluted variables and triggers. This creates file bloat, lag, and makes future updates a maintenance nightmare.",
       solution: "Embedded custom JavaScript directly into the Storyline file to handle all math, arrays, and scoring logic invisibly in the background. The script processes user inputs and seamlessly returns localized feedback.",
-      impact: "The final course file is significantly lighter, completely scalable, and eliminated 'trigger-lag' for the end user."
+      impact: "The final course file is significantly lighter, completely scalable, and eliminated 'trigger-lag' for the end user.",
+      // Optional: add more image URLs to this array for process shots, wireframes, etc.
+      gallery: [
+        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      ],
     }
   },
   {
@@ -139,6 +148,10 @@ const caseStudiesData = [
       challenge: "Standard ID portfolios rely on restrictive, templated builders (like Wix or Google Sites) that fail to demonstrate an understanding of modern UI/UX design, accessibility, and technical adaptability.",
       solution: "Architected a custom, responsive web application from scratch. I utilized advanced prompting workflows alongside Large Language Models to rapidly prototype, debug, and deploy a React/Tailwind frontend.",
       impact: "Showcases a deep understanding of modern web technologies, aesthetic layout principles, and the ability to leverage AI as a powerful co-pilot to multiply development efficiency.",
+      // Optional: add more image URLs to this array for process shots, wireframes, etc.
+      gallery: [
+        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      ],
     }
   },
   {
@@ -150,7 +163,11 @@ const caseStudiesData = [
       audience: "Deskless retail employees.",
       challenge: "Standard SCORM courses are clunky on mobile. When accessed on a phone, text is unreadable, buttons are hard to tap, and the horizontal layout causes high friction for frontline workers.",
       solution: "Bypassed traditional authoring tools entirely to build a lightweight, 'Tinder-style' swipe game using native HTML, CSS, and vanilla JS.",
-      impact: "Delivered a friction-free, app-like experience that loads instantly, proving advanced technical LXD capabilities outside the boundaries of typical eLearning software."
+      impact: "Delivered a friction-free, app-like experience that loads instantly, proving advanced technical LXD capabilities outside the boundaries of typical eLearning software.",
+      // Optional: add more image URLs to this array for process shots, wireframes, etc.
+      gallery: [
+        "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      ],
     }
   }
 ];
@@ -176,17 +193,33 @@ const skills = [
   },
   {
     category: "LMS & Learning Tech",
-    icon: <Server size={22} />,
+    icon: <BookOpen size={22} />,
     items: ["Moodle LMS Administration", "Course Creation & User Management", "Troubleshooting & Reporting", "LMS Optimization"]
   }
+];
+
+// ==========================================
+// 🎨 NAVIGATION STYLES (warm editorial)
+// ==========================================
+const NAV_BASE = 'fixed top-6 left-1/2 -translate-x-1/2 z-50 rounded-full p-1.5 flex gap-1 transition-[background-color,border-color,box-shadow] duration-500 ease-out backdrop-blur-sm ';
+const NAV_CLASS_TOP = `${NAV_BASE}bg-white/90 border border-stone-200 shadow-paper`;
+const NAV_CLASS_SCROLLED = `${NAV_BASE}bg-cream-50/95 border border-stone-300 shadow-paper-lg`;
+
+// Project type filter options (UI only — data stays in portfolioItems)
+const PROJECT_FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'course', label: 'Courses' },
+  { id: 'video', label: 'Videos' },
+  { id: 'document', label: 'Documents' },
 ];
 
 export default function App() {
   const [selectedItem, setSelectedItem] = useState(null);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
   const [activeSection, setActiveSection] = useState('home');
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSkillTab, setActiveSkillTab] = useState(0); 
+  const [activeSkillTab, setActiveSkillTab] = useState(0);
+  // Filter state for project carousel (does not change portfolioItems data)
+  const [projectFilter, setProjectFilter] = useState('all');
   
   // Conditional UI State
   const [showProjectScroll, setShowProjectScroll] = useState(false);
@@ -197,28 +230,14 @@ export default function App() {
   const progressBarRef = useRef(null);
   const caseStudyScrollRef = useRef(null);
   const caseStudyProgressBarRef = useRef(null);
-  const mouseSpotlightRef = useRef(null);
+  const navRef = useRef(null);
+  const pageProgressRef = useRef(null);
 
-  // ==========================================
-  // ✨ OPTIMIZED MOUSE SPOTLIGHT ✨
-  // ==========================================
-  useEffect(() => {
-    let ticking = false;
-    const handleMouseMove = (e) => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          if (mouseSpotlightRef.current) {
-            mouseSpotlightRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(79, 70, 229, 0.08), transparent 40%)`;
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+  // Filtered list derived from portfolioItems (same objects, no copy)
+  const visibleProjects =
+    projectFilter === 'all'
+      ? portfolioItems
+      : portfolioItems.filter((item) => item.type === projectFilter);
 
   // ==========================================
   // ✨ CONDITIONAL SCROLL DETECTION ✨
@@ -236,7 +255,7 @@ export default function App() {
     setTimeout(checkScrollable, 150); 
     window.addEventListener('resize', checkScrollable);
     return () => window.removeEventListener('resize', checkScrollable);
-  }, []);
+  }, [projectFilter, visibleProjects.length]);
 
   // ==========================================
   // ✨ THE ANTI-JUMP SCROLL LOCK ✨
@@ -259,12 +278,38 @@ export default function App() {
     };
   }, [selectedItem, selectedCaseStudy]);
 
+  // ==========================================
+  // 🔗 MODAL OPEN / CLOSE + HASH DEEP LINKS
+  // ==========================================
   const closeModal = () => {
     setSelectedItem(null);
     setSelectedCaseStudy(null);
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
+  const openProject = (item) => {
+    setSelectedItem(item);
+    history.replaceState(null, '', `#project-${item.id}`);
+  };
+
+  const openCaseStudy = (study) => {
+    setSelectedCaseStudy(study);
+    history.replaceState(null, '', `#case-${study.id}`);
   };
   
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
+  // Page scroll progress (top accent bar)
+  const updatePageScrollProgress = () => {
+    const el = document.documentElement;
+    const height = el.scrollHeight - el.clientHeight;
+    const progress = height > 0 ? (el.scrollTop / height) * 100 : 0;
+    if (pageProgressRef.current) {
+      pageProgressRef.current.style.width = `${progress}%`;
+    }
+  };
 
   // High-performance scroll tracking for Projects
   const handleScroll = () => {
@@ -302,6 +347,34 @@ export default function App() {
     if (caseStudyScrollRef.current) caseStudyScrollRef.current.scrollBy({ left: 350, behavior: 'smooth' });
   };
 
+  // ==========================================
+  // 🔗 HASH ON LOAD — open project/case from URL
+  // ==========================================
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (hash.startsWith('project-')) {
+      const id = parseInt(hash.replace('project-', ''), 10);
+      const item = portfolioItems.find((p) => p.id === id);
+      if (item) setSelectedItem(item);
+    } else if (hash.startsWith('case-')) {
+      const id = parseInt(hash.replace('case-', ''), 10);
+      const study = caseStudiesData.find((s) => s.id === id);
+      if (study) setSelectedCaseStudy(study);
+    }
+  }, []);
+
+  // ==========================================
+  // ⌨️ ESCAPE — close any open modal
+  // ==========================================
+  useEffect(() => {
+    if (!selectedItem && !selectedCaseStudy) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') closeModal();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedItem, selectedCaseStudy]);
+
   // Safe Observers & Global Window Scroll Tracker
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -315,10 +388,21 @@ export default function App() {
     const sections = document.querySelectorAll('section[id]');
     sections.forEach((section) => observer.observe(section));
 
+    let navScrolled = window.scrollY > 40;
+    if (navRef.current) {
+      navRef.current.className = navScrolled ? NAV_CLASS_SCROLLED : NAV_CLASS_TOP;
+    }
+    updatePageScrollProgress();
+
     const handleWindowScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      const next = window.scrollY > 40;
+      if (next !== navScrolled && navRef.current) {
+        navScrolled = next;
+        navRef.current.className = next ? NAV_CLASS_SCROLLED : NAV_CLASS_TOP;
+      }
+      updatePageScrollProgress();
     };
-    window.addEventListener('scroll', handleWindowScroll);
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
 
     return () => {
       observer.disconnect();
@@ -326,62 +410,34 @@ export default function App() {
     };
   }, []);
 
-  return (
-    <div className="min-h-screen bg-[#030712] text-slate-300 relative overflow-x-hidden font-jakarta flex flex-col">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-        .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
-        
-        ::-webkit-scrollbar {
-          width: 8px;
-          height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-          background: #030712; 
-        }
-        ::-webkit-scrollbar-thumb {
-          background: #1e293b; 
-          border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-          background: #334155; 
-        }
+  const navBtnClass = (section) =>
+    `px-5 py-2 rounded-full text-sm font-semibold transition-all ${
+      activeSection === section
+        ? 'bg-accent text-white shadow-paper'
+        : 'text-ink-light hover:text-ink hover:bg-stone-100'
+    }`;
 
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        html, body { overflow-x: hidden; margin: 0; padding: 0; }
-        
-        .bg-dots {
-          background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-          background-size: 32px 32px;
-        }
-      `}</style>
-      
-      {/* ==========================================
-          BACKGROUND LAYER
-          ========================================== */}
-      <div className="fixed inset-0 z-0 pointer-events-none bg-[#030712]">
-        <div className="absolute inset-0 bg-dots"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030712]/60 to-[#030712]"></div>
-        
-        {/* Invisible Spotlight tracking the user's cursor */}
-        <div ref={mouseSpotlightRef} className="absolute inset-0 transition-opacity duration-300"></div>
+  return (
+    <div className="min-h-screen bg-editorial-shell text-ink-muted relative overflow-x-hidden font-sans flex flex-col">
+      {/* Page scroll progress — thin accent bar at top of viewport */}
+      <div className="fixed top-0 left-0 right-0 z-[100] h-0.5 bg-stone-200">
+        <div ref={pageProgressRef} className="h-full bg-accent transition-[width] duration-75 ease-out" style={{ width: '0%' }} />
       </div>
 
       {/* ==========================================
-          DYNAMIC FROSTED NAVIGATION BAR
+          BACKGROUND LAYER — paper grain + vignette
           ========================================== */}
-      <div 
-        className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 rounded-full p-1.5 flex gap-1 transition-all duration-500 ease-out ${
-          isScrolled 
-            ? 'bg-slate-900/70 backdrop-blur-xl border border-slate-700/60 shadow-[0_8px_32px_rgba(0,0,0,0.6)]' 
-            : 'bg-slate-900/30 backdrop-blur-md border border-slate-800/30 shadow-lg'
-        }`}
-      >
-        <button onClick={() => scrollTo('home')} className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeSection === 'home' ? 'bg-slate-700 text-white shadow-md' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}>Home</button>
-        <button onClick={() => scrollTo('projects')} className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeSection === 'projects' ? 'bg-slate-700 text-white shadow-md' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}>Projects</button>
-        <button onClick={() => scrollTo('casestudies')} className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeSection === 'casestudies' ? 'bg-slate-700 text-white shadow-md' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}>Case Studies</button>
-        <button onClick={() => scrollTo('skills')} className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeSection === 'skills' ? 'bg-slate-700 text-white shadow-md' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}>Skills</button>
+      <div className="bg-editorial-grain" aria-hidden="true" />
+      <div className="bg-editorial-vignette" aria-hidden="true" />
+
+      {/* ==========================================
+          NAVIGATION BAR
+          ========================================== */}
+      <div ref={navRef} className={NAV_CLASS_TOP}>
+        <button onClick={() => scrollTo('home')} className={navBtnClass('home')}>Home</button>
+        <button onClick={() => scrollTo('projects')} className={navBtnClass('projects')}>Projects</button>
+        <button onClick={() => scrollTo('casestudies')} className={navBtnClass('casestudies')}>Case Studies</button>
+        <button onClick={() => scrollTo('skills')} className={navBtnClass('skills')}>Skills</button>
       </div>
 
       {/* Main Content Wrapper */}
@@ -390,20 +446,28 @@ export default function App() {
         {/* ==========================================
             HERO SECTION
             ========================================== */}
-        <section id="home" className="pt-32 pb-24 px-6 max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center justify-center min-h-screen gap-12 md:gap-8 relative z-10">
+        <section id="home" className="relative overflow-hidden bg-cream-100 pt-32 min-h-screen z-10">
+          {/* 3 — soft accent blobs (hero only) */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            <div className="bg-hero-blob absolute -top-24 -right-32 w-[28rem] h-[28rem] rounded-full bg-accent/12 blur-3xl" />
+            <div className="bg-hero-blob absolute top-1/3 -left-40 w-[22rem] h-[22rem] rounded-full bg-stone-400/20 blur-3xl" />
+            <div className="bg-hero-blob absolute bottom-40 right-1/4 w-56 h-56 rounded-full bg-accent/10 blur-2xl" />
+          </div>
+
+          <div className="max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center justify-center min-h-[calc(100vh-8rem)] gap-12 md:gap-8 pb-28 relative z-10">
           
           {/* Left Text Block */}
           <div className="space-y-8 flex-1 w-full max-w-2xl text-center md:text-left">
             <FadeInSection delay={0}>
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-[1.1] tracking-tight">
+              <h1 className="font-serif text-5xl md:text-7xl lg:text-[5.5rem] font-bold text-ink leading-[1.08] tracking-tight">
                 Translating complexity <br className="hidden lg:block" /> 
-                into <span className="text-indigo-400">clarity.</span>
+                into <span className="text-accent">clarity.</span>
               </h1>
             </FadeInSection>
             
             <FadeInSection delay={200}>
-              <p className="text-lg md:text-xl text-slate-400 leading-relaxed max-w-xl mx-auto md:mx-0 font-light text-balance">
-                Hi, I'm Uday. I design <span className="text-white font-medium">end-to-end learning solutions</span>. By blending <span className="text-indigo-400 font-medium">adult learning theories</span> with <span className="text-sky-400 font-medium">premium multimedia</span>, I translate complex concepts into intuitive and engaging training programs.
+              <p className="text-lg md:text-xl text-ink-light leading-relaxed max-w-xl mx-auto md:mx-0 font-light text-balance">
+                Hi, I'm Uday. I design <span className="text-ink font-medium">end-to-end learning solutions</span>. By blending <span className="text-accent font-medium">adult learning theories</span> with <span className="text-ink font-medium">premium multimedia</span>, I translate complex concepts into intuitive and engaging training programs.
               </p>
             </FadeInSection>
             
@@ -411,7 +475,7 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-4">
                 <button 
                   onClick={() => scrollTo('projects')} 
-                  className="px-8 py-3.5 bg-white text-slate-950 font-bold rounded-full hover:bg-slate-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all flex items-center gap-2"
+                  className="px-8 py-3.5 bg-accent text-white font-bold rounded-full hover:bg-accent-dark shadow-paper hover:shadow-paper-hover transition-all flex items-center gap-2"
                 >
                   Explore Projects <ArrowRight size={18} />
                 </button>
@@ -419,7 +483,7 @@ export default function App() {
                   href="https://www.linkedin.com/in/udaypatel2790" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="p-3.5 bg-slate-900/50 text-slate-300 border border-slate-700 rounded-full hover:bg-slate-800 hover:text-white hover:border-slate-500 transition-all flex items-center justify-center group"
+                  className="p-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center group shadow-paper"
                   title="LinkedIn Profile"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:scale-110 transition-transform">
@@ -430,7 +494,7 @@ export default function App() {
                 </a>
                 <a 
                   href="mailto:upatel2790@gmail.com" 
-                  className="p-3.5 bg-slate-900/50 text-slate-300 border border-slate-700 rounded-full hover:bg-slate-800 hover:text-white hover:border-slate-500 transition-all flex items-center justify-center group"
+                  className="p-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center group shadow-paper"
                   title="Email Me"
                 >
                   <Mail size={20} className="group-hover:scale-110 transition-transform" />
@@ -438,7 +502,7 @@ export default function App() {
                 <a 
                   href="/Uday_Resume.pdf" 
                   download="Uday_Patel_Resume.pdf"
-                  className="px-6 py-3.5 bg-slate-900/50 text-slate-300 border border-slate-700 rounded-full hover:bg-slate-800 hover:text-white hover:border-slate-500 transition-all flex items-center justify-center gap-2 font-bold group"
+                  className="px-6 py-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center gap-2 font-bold group shadow-paper"
                   title="Download Resume"
                 >
                   <Download size={20} className="group-hover:-translate-y-1 transition-transform" />
@@ -450,43 +514,70 @@ export default function App() {
 
           {/* Right Portrait Block */}
           <FadeInSection delay={300} className="flex-1 flex justify-center md:justify-end w-full max-w-[280px] sm:max-w-[320px] md:max-w-md">
-            <div className="relative aspect-square w-full rounded-full border border-slate-700/50 p-2 bg-slate-900/50 shadow-2xl backdrop-blur-sm group">
+            <div className="relative aspect-square w-full rounded-full border border-stone-200 p-2 bg-white shadow-paper-lg group">
               <img 
                 src="/profile.jpg" 
                 alt="Uday Patel"
-                className="rounded-full w-full h-full object-cover bg-slate-800 text-slate-500 text-sm flex items-center justify-center" 
+                className="rounded-full w-full h-full object-cover bg-stone-100 text-stone-400 text-sm flex items-center justify-center" 
               />
               {/* Subtle accent ring */}
-              <div className="absolute inset-0 rounded-full border border-indigo-500/20 shadow-[0_0_30px_rgba(79,70,229,0.1)] pointer-events-none transition-all duration-500 group-hover:border-indigo-400/40"></div>
+              <div className="absolute inset-0 rounded-full border border-accent/20 shadow-[0_0_30px_rgba(196,92,62,0.08)] pointer-events-none transition-[border-color,box-shadow] duration-500 group-hover:border-accent/40"></div>
             </div>
           </FadeInSection>
 
+          </div>
+
+          {/* 7 — organic wave into white projects band */}
+          <div className="absolute bottom-0 left-0 right-0 text-white pointer-events-none leading-[0]" aria-hidden="true">
+            <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="block w-full h-14 md:h-[4.5rem]">
+              <path
+                fill="currentColor"
+                d="M0,40 C360,8 720,56 1080,32 C1260,20 1380,48 1440,40 L1440,64 L0,64 Z"
+              />
+            </svg>
+          </div>
         </section>
 
         {/* ==========================================
             PROJECTS SECTION
             ========================================== */}
-        <section id="projects" className="py-24 w-full">
+        <section id="projects" className="py-14 md:py-24 w-full bg-white relative z-10">
           <FadeInSection delay={0}>
-            <div className="max-w-6xl w-full mx-auto px-6 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-6xl w-full mx-auto px-6 mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="text-left w-full">
-                <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight text-left">Featured Projects</h2>
-                <p className="text-slate-400 max-w-2xl text-lg font-medium text-left">A curated selection of interactive modules, videos, and design architecture.</p>
+                <h2 className="font-serif text-3xl md:text-5xl font-bold text-ink mb-4 tracking-tight text-left">Learning experiences</h2>
+                <p className="text-ink-light max-w-2xl text-base md:text-lg font-medium text-left">A curated selection of interactive modules, videos, and design architecture.</p>
+                {/* Project type filters — UI only; add items in portfolioItems above */}
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {PROJECT_FILTERS.map((f) => (
+                    <button
+                      key={f.id}
+                      onClick={() => setProjectFilter(f.id)}
+                      className={`px-4 py-2 rounded-full text-sm font-semibold transition-all border ${
+                        projectFilter === f.id
+                          ? 'bg-accent text-white border-accent shadow-paper'
+                          : 'bg-white text-ink-muted border-stone-200 hover:border-stone-300 hover:bg-cream-50'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
               </div>
               
               {/* Responsive Navigation Arrows / Swipe Indicator - conditionally rendered */}
               {showProjectScroll && (
                 <div className="flex items-center gap-3 mt-2 md:mt-0">
                   <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
-                    <button onClick={scrollLeft} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                    <button onClick={scrollLeft} className="p-3 rounded-full bg-white border border-stone-200 hover:bg-cream-50 hover:border-stone-300 text-ink transition-all shadow-paper">
                       <ChevronLeft size={24} />
                     </button>
-                    <button onClick={scrollRight} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                    <button onClick={scrollRight} className="p-3 rounded-full bg-white border border-stone-200 hover:bg-cream-50 hover:border-stone-300 text-ink transition-all shadow-paper">
                       <ChevronRight size={24} />
                     </button>
                   </div>
-                  <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-slate-500 text-sm font-medium">
-                    <MoveHorizontal size={16} className="animate-pulse text-indigo-400" /> Swipe
+                  <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-ink-light text-sm font-medium">
+                    <MoveHorizontal size={16} className="animate-pulse text-accent" /> Swipe
                   </div>
                 </div>
               )}
@@ -496,53 +587,50 @@ export default function App() {
           <div 
             ref={scrollRef}
             onScroll={handleScroll}
-            className={`flex overflow-x-auto gap-6 md:gap-8 px-6 md:px-12 xl:px-[calc((100%-1152px)/2)] snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth ${!showProjectScroll && 'md:justify-center xl:justify-start'}`}
+            className={`flex overflow-x-auto gap-4 md:gap-8 px-6 md:px-12 xl:px-[calc((100%-1152px)/2)] snap-x snap-mandatory pb-6 md:pb-12 pt-2 md:pt-4 hide-scrollbar scroll-smooth ${!showProjectScroll && 'md:justify-center xl:justify-start'}`}
           >
-            {portfolioItems.map((item) => (
-              <div 
-                key={item.id} 
-                className="w-[85vw] md:w-[24rem] lg:w-[28rem] shrink-0 snap-center flex flex-col group cursor-pointer"
-              >
+            {visibleProjects.map((item, index) => (
+              <FadeInSection key={item.id} delay={index * 80} className="w-[min(72vw,17.5rem)] md:w-[24rem] lg:w-[28rem] shrink-0 snap-center flex flex-col group cursor-pointer">
                 <div 
-                  onClick={() => setSelectedItem(item)}
-                  className="flex flex-col h-full bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 md:p-6 transition-all duration-500 hover:bg-slate-900/60 hover:-translate-y-2 hover:border-slate-700 hover:shadow-[0_8px_30px_rgba(79,70,229,0.15)]"
+                  onClick={() => openProject(item)}
+                  className="flex flex-col h-full bg-white border border-stone-200 rounded-2xl md:rounded-3xl p-4 md:p-6 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-stone-300 hover:shadow-paper-hover motion-reduce:hover:translate-y-0"
                 >
                   {/* Image Container */}
-                  <div className="w-full aspect-[16/9] relative rounded-2xl overflow-hidden bg-slate-950 mb-4 border border-slate-800/50">
+                  <div className="w-full aspect-[16/9] relative rounded-xl md:rounded-2xl overflow-hidden bg-stone-100 mb-3 md:mb-4 border border-stone-200">
                     <img 
                       src={item.thumbnail} 
                       alt={item.title} 
                       loading="lazy"
-                      className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-[transform] duration-500 motion-reduce:group-hover:scale-100"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-80"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent opacity-60"></div>
                     
                     {/* Badge */}
-                    <div className="absolute top-4 right-4 bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-2 text-[10px] font-bold text-slate-200 border border-slate-700/50 uppercase tracking-wider shadow-sm">
-                      {item.type === 'course' && <><BookOpen size={12} className="text-indigo-400" /> Course</>}
-                      {item.type === 'video' && <><Play size={12} className="text-violet-400" /> Video</>}
-                      {item.type === 'image' && <><ImageIcon size={12} className="text-emerald-400" /> Graphic</>}
-                      {item.type === 'document' && <><FileText size={12} className="text-pink-400" /> Document</>}
+                    <div className="absolute top-4 right-4 bg-white/95 px-3 py-1.5 rounded-full flex items-center gap-2 text-[10px] font-bold text-ink-muted border border-stone-200 uppercase tracking-wider shadow-sm">
+                      {item.type === 'course' && <><BookOpen size={12} className="text-accent" /> Course</>}
+                      {item.type === 'video' && <><Play size={12} className="text-accent" /> Video</>}
+                      {item.type === 'image' && <><ImageIcon size={12} className="text-accent" /> Graphic</>}
+                      {item.type === 'document' && <><FileText size={12} className="text-accent" /> Document</>}
                     </div>
                   </div>
                   
                   {/* Text Container - Centered vertically without description */}
                   <div className="flex flex-col flex-1 justify-center">
-                    <h3 className="text-xl md:text-2xl font-bold text-white leading-tight group-hover:text-indigo-300 transition-colors">{item.title}</h3>
+                    <h3 className="text-lg md:text-2xl font-bold text-ink leading-tight group-hover:text-accent transition-colors">{item.title}</h3>
                   </div>
                 </div>
-              </div>
+              </FadeInSection>
             ))}
           </div>
 
           {showProjectScroll && (
             <FadeInSection delay={400}>
               <div className="max-w-6xl mx-auto px-6 mt-4 flex justify-center">
-                <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
+                <div className="w-full max-w-md h-1.5 bg-stone-200 rounded-full overflow-hidden">
                   {/* DOM Manipulation handled via Ref for zero-render high performance */}
                   <div 
                     ref={progressBarRef}
-                    className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-75 ease-linear w-0"
+                    className="h-full bg-accent rounded-full transition-[width] duration-75 ease-linear w-0"
                     style={{ width: '2%' }}
                   ></div>
                 </div>
@@ -554,60 +642,60 @@ export default function App() {
         {/* ==========================================
             CASE STUDIES SECTION
             ========================================== */}
-        <section id="casestudies" className="py-24 px-6 max-w-6xl mx-auto w-full relative z-10">
+        <section id="casestudies" className="py-14 md:py-24 w-full relative z-10 bg-cream-100">
+          <div className="max-w-6xl mx-auto px-6">
           <FadeInSection delay={0}>
-            <div className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="mb-8 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="text-left w-full">
-                <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">Case Studies</h2>
-                <p className="text-slate-400 max-w-2xl text-lg font-medium">Deep dives into learning strategy, problem solving, and business impact.</p>
+                <h2 className="font-serif text-3xl md:text-5xl font-bold text-ink mb-4 tracking-tight">Design stories</h2>
+                <p className="text-ink-light max-w-2xl text-base md:text-lg font-medium">Deep dives into learning strategy, problem solving, and business impact.</p>
               </div>
               
               {/* Responsive Navigation Arrows / Swipe Indicator */}
               {showCaseStudyScroll && (
                 <div className="flex items-center gap-3 mt-2 md:mt-0">
                   <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
-                    <button onClick={scrollCaseStudyLeft} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                    <button onClick={scrollCaseStudyLeft} className="p-3 rounded-full bg-white border border-stone-200 hover:bg-cream-50 hover:border-stone-300 text-ink transition-all shadow-paper">
                       <ChevronLeft size={24} />
                     </button>
-                    <button onClick={scrollCaseStudyRight} className="p-3 rounded-full bg-slate-900 border border-slate-700 hover:bg-slate-800 hover:border-slate-500 text-white transition-all shadow-lg">
+                    <button onClick={scrollCaseStudyRight} className="p-3 rounded-full bg-white border border-stone-200 hover:bg-cream-50 hover:border-stone-300 text-ink transition-all shadow-paper">
                       <ChevronRight size={24} />
                     </button>
                   </div>
-                  <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-slate-500 text-sm font-medium">
-                    <MoveHorizontal size={16} className="animate-pulse text-indigo-400" /> Swipe
+                  <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-ink-light text-sm font-medium">
+                    <MoveHorizontal size={16} className="animate-pulse text-accent" /> Swipe
                   </div>
                 </div>
               )}
             </div>
           </FadeInSection>
+          </div>
 
           <div 
             ref={caseStudyScrollRef}
             onScroll={handleCaseStudyScroll}
-            className={`flex overflow-x-auto gap-6 md:gap-8 snap-x snap-mandatory pb-12 pt-4 hide-scrollbar scroll-smooth ${!showCaseStudyScroll && 'md:justify-center xl:justify-start'}`}
+            className={`flex overflow-x-auto gap-4 md:gap-8 px-6 md:px-12 xl:px-[calc((100%-1152px)/2)] snap-x snap-mandatory pb-6 md:pb-12 pt-2 md:pt-4 hide-scrollbar scroll-smooth ${!showCaseStudyScroll && 'md:justify-center xl:justify-start'}`}
           >
             {caseStudiesData.map((study) => (
-              <div key={study.id} className="w-[85vw] md:w-[20rem] lg:w-[22rem] shrink-0 snap-center">
+              <div key={study.id} className="w-[min(72vw,16.5rem)] md:w-[20rem] lg:w-[22rem] shrink-0 snap-center">
                 <div 
-                  onClick={() => setSelectedCaseStudy(study)}
-                  className="group relative flex flex-col h-full bg-slate-900/40 backdrop-blur-xl border border-slate-800 rounded-[2rem] overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:border-slate-600 hover:shadow-[0_20px_40px_rgba(79,70,229,0.15)] aspect-[4/5] min-h-[400px]"
+                  onClick={() => openCaseStudy(study)}
+                  className="group relative flex flex-col h-full bg-white border border-stone-200 rounded-2xl md:rounded-[2rem] overflow-hidden cursor-pointer transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-stone-300 hover:shadow-paper-hover aspect-[3/4] md:aspect-[4/5] md:min-h-[400px] motion-reduce:hover:translate-y-0"
                 >
-                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-3/4 h-20 bg-indigo-500/30 blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
                   <img 
                     src={study.thumbnail} 
                     alt={study.title} 
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-all duration-500 group-hover:scale-105"
+                    className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-[transform] duration-500 motion-reduce:group-hover:scale-100"
                   />
                   
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#030712]/10 via-[#030712]/50 to-[#030712]/95"></div>
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-ink/20 to-ink/85"></div>
 
-                  <div className="relative z-10 flex flex-col justify-end h-full p-8">
-                    <h3 className="text-2xl font-extrabold text-white mb-2 leading-tight group-hover:text-indigo-300 transition-colors">{study.title}</h3>
-                    <p className="text-slate-400 text-sm font-medium leading-relaxed line-clamp-3">{study.tagline}</p>
+                  <div className="relative z-10 flex flex-col justify-end h-full p-5 md:p-8">
+                    <h3 className="text-lg md:text-2xl font-serif font-bold text-white mb-1.5 md:mb-2 leading-tight group-hover:text-accent-light transition-colors">{study.title}</h3>
+                    <p className="text-stone-200 text-xs md:text-sm font-medium leading-relaxed line-clamp-2 md:line-clamp-3">{study.tagline}</p>
                     
-                    <div className="mt-6 flex items-center text-xs font-bold uppercase tracking-wider text-indigo-400 group-hover:text-indigo-300 transition-colors">
+                    <div className="mt-4 md:mt-6 flex items-center text-[10px] md:text-xs font-bold uppercase tracking-wider text-accent-light group-hover:text-white transition-colors">
                       Read Case Study <ArrowRight size={14} className="ml-2 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
@@ -619,10 +707,10 @@ export default function App() {
           {showCaseStudyScroll && (
             <FadeInSection delay={400}>
               <div className="max-w-6xl mx-auto mt-4 flex justify-center">
-                <div className="w-full max-w-md h-1.5 bg-slate-800/80 rounded-full overflow-hidden shadow-inner">
+                <div className="w-full max-w-md h-1.5 bg-stone-200 rounded-full overflow-hidden">
                   <div 
                     ref={caseStudyProgressBarRef}
-                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-75 ease-linear w-0"
+                    className="h-full bg-accent rounded-full transition-[width] duration-75 ease-linear w-0"
                     style={{ width: '2%' }}
                   ></div>
                 </div>
@@ -634,33 +722,34 @@ export default function App() {
         {/* ==========================================
             SKILLS SECTION (Interactive Tab Dashboard)
             ========================================== */}
-        <section id="skills" className="py-24 px-6 max-w-6xl mx-auto">
+        <section id="skills" className="py-14 md:py-24 w-full bg-white relative z-10">
+          <div className="max-w-6xl mx-auto px-6">
           <FadeInSection delay={0}>
-            <div className="mb-12 text-center md:text-left">
-              <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">Technical Arsenal</h2>
-              <p className="text-slate-400 max-w-2xl text-lg font-medium">The software, methodologies, and tools I use to build experiences.</p>
+            <div className="mb-8 md:mb-12 text-center md:text-left">
+              <h2 className="font-serif text-3xl md:text-5xl font-bold text-ink mb-4 tracking-tight">Capabilities</h2>
+              <p className="text-ink-light max-w-2xl text-base md:text-lg font-medium">The software, methodologies, and tools I use to build experiences.</p>
             </div>
           </FadeInSection>
           
           <FadeInSection delay={200}>
-            <div className="flex flex-col lg:flex-row w-full bg-slate-900/40 backdrop-blur-xl border border-slate-800/80 rounded-3xl overflow-hidden shadow-2xl min-h-[400px]">
+            <div className="flex flex-col lg:flex-row w-full bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-paper-lg min-h-0 md:min-h-[400px]">
               
               {/* Left Column: Sidebar Tabs */}
-              <div className="w-full lg:w-[380px] shrink-0 bg-slate-900/80 border-b lg:border-b-0 lg:border-r border-slate-800/80 p-4 lg:p-6 flex flex-row lg:flex-col lg:justify-center gap-2 overflow-x-auto hide-scrollbar snap-x relative z-20">
+              <div className="w-full lg:w-[380px] shrink-0 bg-cream-50 border-b lg:border-b-0 lg:border-r border-stone-200 p-4 lg:p-6 flex flex-row lg:flex-col lg:justify-center gap-2 overflow-x-auto hide-scrollbar snap-x relative z-20">
                 {skills.map((skill, idx) => (
                   <button 
                     key={idx}
                     onClick={() => setActiveSkillTab(idx)}
-                    className={`w-full flex items-center gap-3 p-3 lg:p-4 rounded-xl transition-all duration-300 snap-start whitespace-nowrap text-left border focus:outline-none ${
+                    className={`w-full flex items-center gap-3 p-3 lg:p-4 rounded-xl transition-[background-color,border-color,box-shadow,color] duration-300 snap-start whitespace-nowrap text-left border focus:outline-none ${
                       activeSkillTab === idx 
-                      ? 'bg-indigo-500/10 border-indigo-500/30 shadow-[0_0_15px_rgba(79,70,229,0.05)]' 
-                      : 'border-transparent hover:bg-slate-800/50 hover:border-slate-700/50'
+                      ? 'bg-accent-muted border-accent/30 shadow-paper' 
+                      : 'border-transparent hover:bg-white hover:border-stone-200'
                     }`}
                   >
-                    <div className={`transition-colors duration-300 ${activeSkillTab === idx ? 'text-indigo-400' : 'text-slate-500'}`}>
+                    <div className={`transition-colors duration-300 ${activeSkillTab === idx ? 'text-accent' : 'text-stone-400'}`}>
                       {React.cloneElement(skill.icon, { size: 18 })}
                     </div>
-                    <span className={`font-semibold tracking-wide transition-colors duration-300 text-[14px] ${activeSkillTab === idx ? 'text-indigo-100' : 'text-slate-400'}`}>
+                    <span className={`font-semibold tracking-wide transition-colors duration-300 text-[14px] ${activeSkillTab === idx ? 'text-ink' : 'text-ink-light'}`}>
                       {skill.category}
                     </span>
                   </button>
@@ -668,17 +757,17 @@ export default function App() {
               </div>
 
               {/* Right Column: Active Content Window */}
-              <div className="w-full flex-1 p-8 lg:p-12 flex flex-col justify-center relative overflow-hidden bg-[#030712]/20">
+              <div className="w-full flex-1 p-5 md:p-8 lg:p-12 flex flex-col justify-center relative overflow-hidden bg-cream-50/50">
                 
                 {/* Decorative background glow for the active window */}
-                <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none transition-all duration-700"></div>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full pointer-events-none"></div>
                 
                 {/* Two-column structural list */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-10 relative z-10">
+                <div key={activeSkillTab} className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-10 relative z-10 animate-skill-fade motion-reduce:animate-none">
                   {skills[activeSkillTab].items.map((item, i) => (
                     <div key={i} className="flex items-start gap-3.5 group">
-                      <div className="mt-2 w-1.5 h-1.5 rounded-full bg-indigo-500 opacity-80 shrink-0 group-hover:scale-150 group-hover:bg-sky-400 transition-all duration-300"></div>
-                      <span className="text-slate-300 font-medium text-[14px] lg:text-[15px] leading-relaxed group-hover:text-slate-100 transition-colors">
+                      <div className="mt-2 w-1.5 h-1.5 rounded-full bg-accent opacity-80 shrink-0 group-hover:scale-150 transition-[transform] duration-300 motion-reduce:group-hover:scale-100"></div>
+                      <span className="text-ink-muted font-medium text-[14px] lg:text-[15px] leading-relaxed group-hover:text-ink transition-colors">
                         {item}
                       </span>
                     </div>
@@ -688,6 +777,7 @@ export default function App() {
               </div>
             </div>
           </FadeInSection>
+          </div>
         </section>
 
       </div>
@@ -695,10 +785,10 @@ export default function App() {
       {/* ==========================================
           FOOTER
           ========================================== */}
-      <footer className="border-t border-slate-800/50 py-8 relative z-10">
-        <div className="flex flex-col items-center justify-center gap-2 text-sm text-slate-500 font-semibold tracking-wide">
+      <footer className="border-t border-stone-200 py-8 relative z-10 bg-cream-100">
+        <div className="flex flex-col items-center justify-center gap-2 text-sm text-ink-light font-semibold tracking-wide">
           <div className="flex items-center gap-2">
-            made with <Heart size={16} className="text-indigo-500 shrink-0" strokeWidth={2.5} fill="transparent" /> by Uday
+            made with <Heart size={16} className="text-accent shrink-0" strokeWidth={2.5} fill="transparent" /> by Uday
           </div>
         </div>
       </footer>
@@ -707,27 +797,31 @@ export default function App() {
           MODAL 1: MEDIA VIEWER
           ========================================== */}
       {selectedItem && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 md:p-10 font-jakarta">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 md:p-10 font-sans">
           <div 
-            className="absolute inset-0 bg-slate-950/90 backdrop-blur-md transition-opacity"
+            className="absolute inset-0 bg-ink/40 backdrop-blur-sm animate-modal-fade motion-reduce:animate-none"
             onClick={closeModal}
           ></div>
           
-          <div className="relative bg-slate-900 border border-slate-700 w-full max-w-6xl rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[85vh] animate-in fade-in zoom-in-95 duration-300">
+          <div className="relative bg-white border border-stone-200 w-full max-w-6xl rounded-2xl shadow-paper-lg overflow-hidden flex flex-col h-[85vh] animate-modal-slide motion-reduce:animate-none">
             
-            <div className="flex justify-between items-center p-6 border-b border-slate-800 bg-slate-900/50 backdrop-blur-sm">
-              <div>
-                <h3 className="font-extrabold text-white text-xl">{selectedItem.title}</h3>
+            <div className="flex justify-between items-center p-6 border-b border-stone-200 bg-cream-50">
+              <div className="flex items-center gap-3">
+                <h3 className="font-serif font-bold text-ink text-xl">{selectedItem.title}</h3>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-accent border border-accent/30 bg-accent-muted px-2 py-1 rounded-full">
+                  {selectedItem.type}
+                </span>
               </div>
               <button 
                 onClick={closeModal}
-                className="p-3 bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 rounded-xl transition-all border border-slate-600 hover:scale-105"
+                className="p-3 bg-white text-ink-light hover:text-ink hover:bg-stone-100 rounded-xl transition-[background-color,color,transform] border border-stone-200 hover:scale-105 motion-reduce:hover:scale-100"
+                aria-label="Close"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="flex-1 bg-[#030712] overflow-hidden flex items-center justify-center relative">
+            <div className="flex-1 bg-stone-100 overflow-hidden flex items-center justify-center relative">
               {(selectedItem.type === 'course' || selectedItem.type === 'video' || selectedItem.type === 'document') && (
                 <iframe 
                   src={selectedItem.source} 
@@ -748,12 +842,12 @@ export default function App() {
             </div>
             
             {(selectedItem.type === 'course' || selectedItem.type === 'document') && (
-               <div className="p-5 bg-slate-900 border-t border-slate-800 text-center">
+               <div className="p-5 bg-cream-50 border-t border-stone-200 text-center">
                  <a 
                    href={selectedItem.source} 
                    target="_blank" 
                    rel="noopener noreferrer"
-                   className="inline-flex items-center gap-2 text-sm text-white hover:text-indigo-300 font-bold transition-colors uppercase tracking-wider"
+                   className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent-dark font-bold transition-colors uppercase tracking-wider"
                  >
                    Open {selectedItem.type === 'course' ? 'course' : 'document'} in full screen <ExternalLink size={16} />
                  </a>
@@ -767,35 +861,36 @@ export default function App() {
           MODAL 2: CASE STUDY SIDE SHEET 
           ========================================== */}
       {selectedCaseStudy && (
-        <div className="fixed inset-0 z-[70] flex justify-end font-jakarta">
+        <div className="fixed inset-0 z-[70] flex justify-end font-sans">
           <div 
-            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-300" 
+            className="absolute inset-0 bg-ink/40 backdrop-blur-sm animate-modal-fade motion-reduce:animate-none"
             onClick={closeModal}
           ></div>
           
-          <div className="relative w-full md:w-[600px] lg:w-[700px] h-full bg-slate-900 border-l border-slate-700 shadow-2xl flex flex-col animate-in slide-in-from-right duration-500 overflow-hidden">
+          <div className="relative w-full md:w-[600px] lg:w-[700px] h-full bg-white border-l border-stone-200 shadow-paper-lg flex flex-col overflow-hidden animate-sheet-slide motion-reduce:animate-none">
             
             <button 
               onClick={closeModal} 
-              className="absolute top-6 right-6 z-20 p-3 bg-slate-900/80 backdrop-blur-md text-slate-300 hover:text-white hover:bg-slate-800 rounded-full transition-all border border-slate-700 shadow-lg hover:scale-105"
+              className="absolute top-6 right-6 z-20 p-3 bg-white text-ink-muted hover:text-ink hover:bg-stone-100 rounded-full transition-[background-color,color,transform] border border-stone-200 shadow-paper hover:scale-105 motion-reduce:hover:scale-100"
+              aria-label="Close"
             >
               <X size={20} />
             </button>
 
             <div className="flex-1 overflow-y-auto hide-scrollbar">
               
-              <div className="w-full h-64 md:h-80 relative bg-[#030712]">
+              <div className="w-full h-64 md:h-80 relative bg-stone-100">
                 <img 
                   src={selectedCaseStudy.thumbnail} 
                   alt={selectedCaseStudy.title} 
-                  className="w-full h-full object-cover opacity-80"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent"></div>
               </div>
 
               <div className="px-8 md:px-12 pb-24 -mt-16 relative z-10">
                 
-                <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-12 leading-tight drop-shadow-md">
+                <h2 className="font-serif text-3xl md:text-4xl font-bold text-ink mb-12 leading-tight">
                   {selectedCaseStudy.title}
                 </h2>
 
@@ -803,58 +898,58 @@ export default function App() {
                   
                   {/* The Audience */}
                   {selectedCaseStudy.caseStudy.audience && (
-                    <div className="relative pl-6 border-l-2 border-blue-500/50">
-                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-blue-400 border border-blue-500/50">
+                    <div className="relative pl-6 border-l-2 border-accent/40">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-white rounded-full text-accent border border-accent/40 shadow-paper">
                         <Users size={18} />
                       </div>
-                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">The Audience</h3>
-                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.audience}</p>
+                      <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">The Audience</h3>
+                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.audience}</p>
                     </div>
                   )}
 
                   {/* The Challenge */}
                   {selectedCaseStudy.caseStudy.challenge && (
-                    <div className="relative pl-6 border-l-2 border-amber-500/50">
-                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-amber-400 border border-amber-500/50">
+                    <div className="relative pl-6 border-l-2 border-accent/40">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-white rounded-full text-accent border border-accent/40 shadow-paper">
                         <Target size={18} />
                       </div>
-                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">The Challenge</h3>
-                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.challenge}</p>
+                      <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">The Challenge</h3>
+                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.challenge}</p>
                     </div>
                   )}
 
                   {/* The Solution */}
                   {selectedCaseStudy.caseStudy.solution && (
-                    <div className="relative pl-6 border-l-2 border-emerald-500/50">
-                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-emerald-400 border border-emerald-500/50">
+                    <div className="relative pl-6 border-l-2 border-accent/40">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-white rounded-full text-accent border border-accent/40 shadow-paper">
                         <Lightbulb size={18} />
                       </div>
-                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">The Solution</h3>
-                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.solution}</p>
+                      <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">The Solution</h3>
+                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.solution}</p>
                     </div>
                   )}
 
                   {/* The Impact */}
                   {selectedCaseStudy.caseStudy.impact && (
-                    <div className="relative pl-6 border-l-2 border-indigo-500/50">
-                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-indigo-400 border border-indigo-500/50">
+                    <div className="relative pl-6 border-l-2 border-accent/40">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-white rounded-full text-accent border border-accent/40 shadow-paper">
                         <TrendingUp size={18} />
                       </div>
-                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">The Impact</h3>
-                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.impact}</p>
+                      <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">The Impact</h3>
+                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.impact}</p>
                     </div>
                   )}
 
                   {/* ✨ OPTIONAL EXTRA SECTION */}
                   {selectedCaseStudy.caseStudy.extraSection && (
-                    <div className="relative pl-6 border-l-2 border-fuchsia-500/50">
-                      <div className="absolute -left-[17px] top-0 p-1.5 bg-slate-900 rounded-full text-fuchsia-400 border border-fuchsia-500/50">
+                    <div className="relative pl-6 border-l-2 border-accent/40">
+                      <div className="absolute -left-[17px] top-0 p-1.5 bg-white rounded-full text-accent border border-accent/40 shadow-paper">
                         <FileText size={18} />
                       </div>
-                      <h3 className="text-xl font-bold text-white mb-3 tracking-tight">
+                      <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">
                         {selectedCaseStudy.caseStudy.extraSection.heading}
                       </h3>
-                      <p className="text-slate-400 leading-relaxed text-lg whitespace-pre-line">
+                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">
                         {selectedCaseStudy.caseStudy.extraSection.content}
                       </p>
                     </div>
@@ -864,9 +959,9 @@ export default function App() {
 
                 {/* Optional Gallery Section */}
                 {selectedCaseStudy.caseStudy.gallery && selectedCaseStudy.caseStudy.gallery.length > 0 && (
-                  <div className="mt-16 pt-12 border-t border-slate-800">
-                    <h3 className="text-xl font-bold text-white mb-6 tracking-tight flex items-center gap-2">
-                      <ImageIcon size={20} className="text-slate-400" /> Project Gallery
+                  <div className="mt-16 pt-12 border-t border-stone-200">
+                    <h3 className="text-xl font-bold text-ink mb-6 tracking-tight flex items-center gap-2">
+                      <ImageIcon size={20} className="text-ink-light" /> Project Gallery
                     </h3>
                     <div className="flex flex-col gap-6">
                       {selectedCaseStudy.caseStudy.gallery.map((img, i) => (
@@ -874,7 +969,7 @@ export default function App() {
                           key={i} 
                           src={img} 
                           alt={`Gallery image ${i + 1}`} 
-                          className="w-full rounded-xl border border-slate-800 shadow-lg object-cover"
+                          className="w-full rounded-xl border border-stone-200 shadow-paper object-cover"
                         />
                       ))}
                     </div>
@@ -884,7 +979,7 @@ export default function App() {
               </div>
             </div>
             
-            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-slate-900 to-transparent pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
           </div>
         </div>
       )}
