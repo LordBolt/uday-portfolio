@@ -537,10 +537,10 @@ export default function App() {
 
           {/* 7 — organic wave into white projects band */}
           <div className="absolute bottom-0 left-0 right-0 text-white pointer-events-none leading-[0]" aria-hidden="true">
-            <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="block w-full h-14 md:h-[4.5rem]">
+            <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="block w-full h-16 md:h-20 drop-shadow-[0_-2px_10px_rgba(28,25,23,0.07)]">
               <path
                 fill="currentColor"
-                d="M0,40 C360,8 720,56 1080,32 C1260,20 1380,48 1440,40 L1440,64 L0,64 Z"
+                d="M0,42 C360,4 720,58 1080,26 C1260,12 1380,50 1440,42 L1440,64 L0,64 Z"
               />
             </svg>
           </div>
