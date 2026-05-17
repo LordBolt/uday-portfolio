@@ -252,10 +252,13 @@ export default function App() {
       }
     };
 
-    setTimeout(checkScrollable, 150); 
+    const timeoutId = setTimeout(checkScrollable, 150);
     window.addEventListener('resize', checkScrollable);
-    return () => window.removeEventListener('resize', checkScrollable);
-  }, [projectFilter, visibleProjects.length]);
+    return () => {
+      clearTimeout(timeoutId);
+      window.removeEventListener('resize', checkScrollable);
+    };
+  }, [projectFilter, visibleProjects.length, caseStudiesData.length]);
 
   // ==========================================
   // ✨ THE ANTI-JUMP SCROLL LOCK ✨
@@ -466,9 +469,14 @@ export default function App() {
             </FadeInSection>
             
             <FadeInSection delay={200}>
-              <p className="text-lg md:text-xl text-ink-light leading-relaxed max-w-xl mx-auto md:mx-0 font-light text-balance">
-                Hi, I'm Uday. I design <span className="text-ink font-medium">end-to-end learning solutions</span>. By blending <span className="text-accent font-medium">adult learning theories</span> with <span className="text-ink font-medium">premium multimedia</span>, I translate complex concepts into intuitive and engaging training programs.
-              </p>
+              <div className="space-y-4 max-w-xl mx-auto md:mx-0">
+                <p className="font-serif text-2xl md:text-3xl leading-snug tracking-tight text-ink md:border-l-2 md:border-accent/35 md:pl-5">
+                  Hi, I'm <span className="text-accent font-semibold">Uday.</span>
+                </p>
+                <p className="text-lg md:text-xl text-ink-light leading-relaxed font-light text-balance">
+                  I design <span className="text-ink font-medium">end-to-end learning solutions</span>. By blending <span className="text-accent font-medium">adult learning theories</span> with <span className="text-ink font-medium">premium multimedia</span>, I translate complex concepts into intuitive and engaging training programs.
+                </p>
+              </div>
             </FadeInSection>
             
             <FadeInSection delay={400}>
