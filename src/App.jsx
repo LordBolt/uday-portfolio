@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Image as ImageIcon, BookOpen, X, Download, ExternalLink, Heart, ArrowRight, ChevronLeft, ChevronRight, PenTool, MonitorPlay, Sparkles, Mail, FileText, Users, Target, Lightbulb, TrendingUp, MoveHorizontal } from 'lucide-react';
+import { Play, Image as ImageIcon, BookOpen, X, Download, ExternalLink, Heart, ArrowRight, ChevronLeft, ChevronRight, PenTool, MonitorPlay, Sparkles, Mail, FileText, Users, Target, Lightbulb, TrendingUp, MoveHorizontal, Info } from 'lucide-react';
 
 // ==========================================
 // 🛠️ ANIMATION COMPONENT 
@@ -201,7 +201,9 @@ const skills = [
 // ==========================================
 // 🎨 NAVIGATION STYLES (warm editorial)
 // ==========================================
-const NAV_BASE = 'fixed top-6 left-1/2 -translate-x-1/2 z-50 rounded-full p-1.5 flex gap-1 transition-[background-color,border-color,box-shadow] duration-500 ease-out backdrop-blur-sm ';
+const NAV_BASE = 'fixed top-6 left-1/2 -translate-x-1/2 z-50 rounded-full p-1 md:p-1.5 flex gap-0.5 md:gap-1 transition-[transform,opacity,background-color,border-color,box-shadow] duration-300 ease-out backdrop-blur-sm ';
+const NAV_MOBILE_HIDDEN = ' -translate-y-[calc(100%+2.5rem)] opacity-0 pointer-events-none';
+const MOBILE_NAV_MQ = '(max-width: 767px)';
 const NAV_CLASS_TOP = `${NAV_BASE}bg-white/90 border border-stone-200 shadow-paper`;
 const NAV_CLASS_SCROLLED = `${NAV_BASE}bg-cream-50/95 border border-stone-300 shadow-paper-lg`;
 
@@ -392,29 +394,60 @@ export default function App() {
     sections.forEach((section) => observer.observe(section));
 
     let navScrolled = window.scrollY > 40;
-    if (navRef.current) {
-      navRef.current.className = navScrolled ? NAV_CLASS_SCROLLED : NAV_CLASS_TOP;
-    }
+    let navHiddenMobile = false;
+    let lastScrollY = window.scrollY;
+
+    const applyNavClasses = () => {
+      if (!navRef.current) return;
+      const base = navScrolled ? NAV_CLASS_SCROLLED : NAV_CLASS_TOP;
+      const hideOnMobile = window.matchMedia(MOBILE_NAV_MQ).matches && navHiddenMobile;
+      navRef.current.className = base + (hideOnMobile ? NAV_MOBILE_HIDDEN : '');
+    };
+
+    applyNavClasses();
     updatePageScrollProgress();
 
     const handleWindowScroll = () => {
-      const next = window.scrollY > 40;
-      if (next !== navScrolled && navRef.current) {
-        navScrolled = next;
-        navRef.current.className = next ? NAV_CLASS_SCROLLED : NAV_CLASS_TOP;
+      const y = window.scrollY;
+      navScrolled = y > 40;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.matchMedia(MOBILE_NAV_MQ).matches && !prefersReducedMotion) {
+        if (y < 60) {
+          navHiddenMobile = false;
+        } else if (y > lastScrollY + 8) {
+          navHiddenMobile = true;
+        } else if (y < lastScrollY - 8) {
+          navHiddenMobile = false;
+        }
+      } else {
+        navHiddenMobile = false;
       }
+      lastScrollY = y;
+
+      applyNavClasses();
       updatePageScrollProgress();
     };
+
+    const handleResize = () => {
+      if (!window.matchMedia(MOBILE_NAV_MQ).matches) {
+        navHiddenMobile = false;
+      }
+      applyNavClasses();
+    };
+
     window.addEventListener('scroll', handleWindowScroll, { passive: true });
+    window.addEventListener('resize', handleResize);
 
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', handleWindowScroll);
+      window.removeEventListener('resize', handleResize);
     };
   }, []);
 
   const navBtnClass = (section) =>
-    `px-5 py-2 rounded-full text-sm font-semibold transition-all ${
+    `px-2.5 py-1.5 md:px-5 md:py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all ${
       activeSection === section
         ? 'bg-accent text-white shadow-paper'
         : 'text-ink-light hover:text-ink hover:bg-stone-100'
@@ -439,7 +472,10 @@ export default function App() {
       <div ref={navRef} className={NAV_CLASS_TOP}>
         <button onClick={() => scrollTo('home')} className={navBtnClass('home')}>Home</button>
         <button onClick={() => scrollTo('projects')} className={navBtnClass('projects')}>Projects</button>
-        <button onClick={() => scrollTo('casestudies')} className={navBtnClass('casestudies')}>Case Studies</button>
+        <button onClick={() => scrollTo('casestudies')} className={navBtnClass('casestudies')}>
+          <span className="md:hidden">Cases</span>
+          <span className="hidden md:inline">Case Studies</span>
+        </button>
         <button onClick={() => scrollTo('skills')} className={navBtnClass('skills')}>Skills</button>
       </div>
 
@@ -480,19 +516,22 @@ export default function App() {
             </FadeInSection>
             
             <FadeInSection delay={400}>
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-4">
+              <div className="flex flex-nowrap items-center justify-center md:justify-start gap-2 md:gap-4 pt-4">
                 <button 
                   onClick={() => scrollTo('projects')} 
-                  className="px-8 py-3.5 bg-accent text-white font-bold rounded-full hover:bg-accent-dark shadow-paper hover:shadow-paper-hover transition-all flex items-center gap-2"
+                  className="h-11 shrink-0 px-4 md:px-8 md:h-auto md:py-3.5 bg-accent text-white text-sm md:text-base font-bold rounded-full hover:bg-accent-dark shadow-paper hover:shadow-paper-hover transition-all flex items-center justify-center gap-1.5 md:gap-2"
                 >
-                  Explore Projects <ArrowRight size={18} />
+                  <span className="md:hidden">Projects</span>
+                  <span className="hidden md:inline">Explore Projects</span>
+                  <ArrowRight size={16} className="md:w-[18px] md:h-[18px]" />
                 </button>
                 <a 
                   href="https://www.linkedin.com/in/udaypatel2790" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="p-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center group shadow-paper"
+                  className="h-11 w-11 shrink-0 md:w-auto md:h-auto md:p-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center group shadow-paper"
                   title="LinkedIn Profile"
+                  aria-label="LinkedIn Profile"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:scale-110 transition-transform">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
@@ -502,19 +541,21 @@ export default function App() {
                 </a>
                 <a 
                   href="mailto:upatel2790@gmail.com" 
-                  className="p-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center group shadow-paper"
+                  className="h-11 w-11 shrink-0 md:w-auto md:h-auto md:p-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center group shadow-paper"
                   title="Email Me"
+                  aria-label="Email Me"
                 >
                   <Mail size={20} className="group-hover:scale-110 transition-transform" />
                 </a>
                 <a 
                   href="/Uday_Resume.pdf" 
                   download="Uday_Patel_Resume.pdf"
-                  className="px-6 py-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center gap-2 font-bold group shadow-paper"
+                  className="h-11 w-11 shrink-0 md:w-auto md:h-auto md:px-6 md:py-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center gap-2 font-bold group shadow-paper"
                   title="Download Resume"
+                  aria-label="Download Resume"
                 >
                   <Download size={20} className="group-hover:-translate-y-1 transition-transform" />
-                  Resume
+                  <span className="hidden md:inline">Resume</span>
                 </a>
               </div>
             </FadeInSection>
@@ -537,7 +578,13 @@ export default function App() {
 
           {/* 7 — organic wave into white projects band */}
           <div className="absolute bottom-0 left-0 right-0 text-white pointer-events-none leading-[0]" aria-hidden="true">
-            <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="block w-full h-16 md:h-20 drop-shadow-[0_-2px_10px_rgba(28,25,23,0.07)]">
+            <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="block w-full h-10 md:hidden drop-shadow-[0_-2px_10px_rgba(28,25,23,0.07)]">
+              <path
+                fill="currentColor"
+                d="M0,50 C360,46 720,54 1080,48 C1260,46 1380,52 1440,50 L1440,64 L0,64 Z"
+              />
+            </svg>
+            <svg viewBox="0 0 1440 64" preserveAspectRatio="none" className="hidden md:block w-full h-20 drop-shadow-[0_-2px_10px_rgba(28,25,23,0.07)]">
               <path
                 fill="currentColor"
                 d="M0,42 C360,4 720,58 1080,26 C1260,12 1380,50 1440,42 L1440,64 L0,64 Z"
@@ -555,6 +602,15 @@ export default function App() {
               <div className="text-left w-full">
                 <h2 className="font-serif text-3xl md:text-5xl font-bold text-ink mb-4 tracking-tight text-left">Learning experiences</h2>
                 <p className="text-ink-light max-w-2xl text-base md:text-lg font-medium text-left">A curated selection of interactive modules, videos, and design architecture.</p>
+                {visibleProjects.some((item) => item.type === 'course') && (
+                  <p
+                    role="note"
+                    className="lg:hidden flex items-start gap-2.5 mt-4 p-3.5 rounded-xl bg-accent-muted border border-accent/20 text-sm text-ink-muted font-medium text-left max-w-2xl"
+                  >
+                    <Info size={18} className="text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>Interactive courses work best on a desktop browser—the full layout and interactions are designed for a larger screen.</span>
+                  </p>
+                )}
                 {/* Project type filters — UI only; add items in portfolioItems above */}
                 <div className="flex flex-wrap gap-2 mt-4">
                   {PROJECT_FILTERS.map((f) => (
