@@ -22,7 +22,7 @@ export default {
           DEFAULT: '#C45C3E',
           light: '#E8A090',
           dark: '#9E4A32',
-          muted: 'rgba(196, 92, 62, 0.12)',
+          muted: 'rgba(196, 92, 62, 0.08)',
         },
       },
       fontFamily: {
@@ -30,9 +30,9 @@ export default {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        paper: '0 1px 3px rgba(28, 25, 23, 0.06), 0 4px 12px rgba(28, 25, 23, 0.04)',
-        'paper-lg': '0 8px 30px rgba(28, 25, 23, 0.08)',
-        'paper-hover': '0 12px 40px rgba(196, 92, 62, 0.12)',
+        paper: '0 1px 2px rgba(28, 25, 23, 0.05), 0 4px 10px rgba(28, 25, 23, 0.035)',
+        'paper-lg': '0 8px 24px rgba(28, 25, 23, 0.07)',
+        'paper-hover': '0 10px 28px rgba(28, 25, 23, 0.09)',
       },
       keyframes: {
         modalFadeIn: {

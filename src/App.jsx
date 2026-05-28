@@ -204,8 +204,8 @@ const skills = [
 const NAV_BASE = 'fixed top-6 left-1/2 -translate-x-1/2 z-50 rounded-full p-1 md:p-1.5 flex gap-0.5 md:gap-1 transition-[transform,opacity,background-color,border-color,box-shadow] duration-300 ease-out backdrop-blur-sm ';
 const NAV_MOBILE_HIDDEN = ' -translate-y-[calc(100%+2.5rem)] opacity-0 pointer-events-none';
 const MOBILE_NAV_MQ = '(max-width: 767px)';
-const NAV_CLASS_TOP = `${NAV_BASE}bg-white/90 border border-stone-200 shadow-paper`;
-const NAV_CLASS_SCROLLED = `${NAV_BASE}bg-cream-50/95 border border-stone-300 shadow-paper-lg`;
+const NAV_CLASS_TOP = `${NAV_BASE}bg-white/90 border border-stone-200/80 shadow-paper`;
+const NAV_CLASS_SCROLLED = `${NAV_BASE}bg-cream-50/95 border border-stone-300/80 shadow-paper`;
 
 // Project type filter options (UI only — data stays in portfolioItems)
 const PROJECT_FILTERS = [
@@ -226,6 +226,8 @@ export default function App() {
   // Conditional UI State
   const [showProjectScroll, setShowProjectScroll] = useState(false);
   const [showCaseStudyScroll, setShowCaseStudyScroll] = useState(false);
+  const [heroParallax, setHeroParallax] = useState({ x: 0, y: 0 });
+  const [capabilitySpotlight, setCapabilitySpotlight] = useState({ x: 50, y: 50, visible: false });
   
   // Performance Refs
   const scrollRef = useRef(null);
@@ -234,6 +236,7 @@ export default function App() {
   const caseStudyProgressBarRef = useRef(null);
   const navRef = useRef(null);
   const pageProgressRef = useRef(null);
+  const heroRef = useRef(null);
 
   // Filtered list derived from portfolioItems (same objects, no copy)
   const visibleProjects =
@@ -352,6 +355,25 @@ export default function App() {
     if (caseStudyScrollRef.current) caseStudyScrollRef.current.scrollBy({ left: 350, behavior: 'smooth' });
   };
 
+  const handleCapabilityTilt = (e) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer:fine)').matches) return;
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rotateX = (0.5 - py) * 8;
+    const rotateY = (px - 0.5) * 10;
+    card.style.setProperty('--tilt-x', `${rotateX.toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${rotateY.toFixed(2)}deg`);
+  };
+
+  const resetCapabilityTilt = (e) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+  };
+
   // ==========================================
   // 🔗 HASH ON LOAD — open project/case from URL
   // ==========================================
@@ -368,6 +390,33 @@ export default function App() {
     }
   }, []);
 
+  // Desktop-only hero parallax for dynamic feel.
+  useEffect(() => {
+    if (!heroRef.current) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!window.matchMedia('(pointer:fine)').matches) return undefined;
+
+    const handleMouseMove = (event) => {
+      const rect = heroRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      setHeroParallax({
+        x: Math.max(-1, Math.min(1, x)),
+        y: Math.max(-1, Math.min(1, y)),
+      });
+    };
+
+    const reset = () => setHeroParallax({ x: 0, y: 0 });
+    const currentHero = heroRef.current;
+    currentHero.addEventListener('mousemove', handleMouseMove);
+    currentHero.addEventListener('mouseleave', reset);
+    return () => {
+      currentHero.removeEventListener('mousemove', handleMouseMove);
+      currentHero.removeEventListener('mouseleave', reset);
+    };
+  }, []);
+
   // ==========================================
   // ⌨️ ESCAPE — close any open modal
   // ==========================================
@@ -380,18 +429,34 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedItem, selectedCaseStudy]);
 
-  // Safe Observers & Global Window Scroll Tracker
+  // Global window scroll tracker + robust active section detection
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+
+    const updateActiveSection = () => {
+      const midpoint = window.innerHeight * 0.4;
+      let closestSection = sections[0]?.id ?? 'home';
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        const distance = Math.abs(rect.top - midpoint);
+        const sectionContainsMidpoint = rect.top <= midpoint && rect.bottom >= midpoint;
+
+        if (sectionContainsMidpoint) {
+          closestSection = section.id;
+          closestDistance = -1;
+          return;
+        }
+
+        if (closestDistance !== -1 && distance < closestDistance) {
+          closestDistance = distance;
+          closestSection = section.id;
         }
       });
-    }, { threshold: 0.4 }); 
 
-    const sections = document.querySelectorAll('section[id]');
-    sections.forEach((section) => observer.observe(section));
+      setActiveSection((prev) => (prev === closestSection ? prev : closestSection));
+    };
 
     let navScrolled = window.scrollY > 40;
     let navHiddenMobile = false;
@@ -406,6 +471,7 @@ export default function App() {
 
     applyNavClasses();
     updatePageScrollProgress();
+    updateActiveSection();
 
     const handleWindowScroll = () => {
       const y = window.scrollY;
@@ -427,6 +493,7 @@ export default function App() {
 
       applyNavClasses();
       updatePageScrollProgress();
+      updateActiveSection();
     };
 
     const handleResize = () => {
@@ -440,7 +507,6 @@ export default function App() {
     window.addEventListener('resize', handleResize);
 
     return () => {
-      observer.disconnect();
       window.removeEventListener('scroll', handleWindowScroll);
       window.removeEventListener('resize', handleResize);
     };
@@ -450,7 +516,7 @@ export default function App() {
     `px-2.5 py-1.5 md:px-5 md:py-2 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap transition-all ${
       activeSection === section
         ? 'bg-accent text-white shadow-paper'
-        : 'text-ink-light hover:text-ink hover:bg-stone-100'
+        : 'text-ink-light hover:text-ink hover:bg-cream-100'
     }`;
 
   return (
@@ -485,18 +551,27 @@ export default function App() {
         {/* ==========================================
             HERO SECTION
             ========================================== */}
-        <section id="home" className="relative overflow-hidden bg-cream-100 pt-32 min-h-screen z-10">
+        <section id="home" ref={heroRef} className="relative overflow-hidden bg-cream-100 pt-32 min-h-screen z-10">
           {/* 3 — soft accent blobs (hero only) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-            <div className="bg-hero-blob absolute -top-24 -right-32 w-[28rem] h-[28rem] rounded-full bg-accent/12 blur-3xl" />
-            <div className="bg-hero-blob absolute top-1/3 -left-40 w-[22rem] h-[22rem] rounded-full bg-stone-400/20 blur-3xl" />
-            <div className="bg-hero-blob absolute bottom-40 right-1/4 w-56 h-56 rounded-full bg-accent/10 blur-2xl" />
+            <div
+                className="bg-hero-blob bg-hero-blob-1 absolute -top-24 -right-32 w-[30rem] h-[30rem] rounded-full bg-accent/15 blur-3xl"
+            />
+            <div
+                className="bg-hero-blob bg-hero-blob-2 absolute top-1/3 -left-40 w-[24rem] h-[24rem] rounded-full bg-stone-400/15 blur-3xl"
+            />
+            <div
+                className="bg-hero-blob bg-hero-blob-3 absolute bottom-28 right-1/4 w-72 h-72 rounded-full bg-accent/10 blur-3xl"
+            />
           </div>
 
           <div className="max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center justify-center min-h-[calc(100vh-8rem)] gap-12 md:gap-8 pb-28 relative z-10">
           
           {/* Left Text Block */}
-          <div className="space-y-8 flex-1 w-full max-w-2xl text-center md:text-left">
+          <div
+            className="space-y-8 flex-1 w-full max-w-2xl text-center md:text-left transition-transform duration-300 ease-out motion-reduce:transition-none"
+            style={{ transform: `translate(${heroParallax.x * 4}px, ${heroParallax.y * 3}px)` }}
+          >
             <FadeInSection delay={0}>
               <h1 className="font-serif text-5xl md:text-7xl lg:text-[5.5rem] font-bold text-ink leading-[1.08] tracking-tight">
                 Translating complexity <br className="hidden lg:block" /> 
@@ -509,7 +584,7 @@ export default function App() {
                 <p className="font-serif text-2xl md:text-3xl leading-snug tracking-tight text-ink md:border-l-2 md:border-accent/35 md:pl-5">
                   Hi, I'm <span className="text-accent font-semibold">Uday.</span>
                 </p>
-                <p className="text-lg md:text-xl text-ink-light leading-relaxed font-light text-balance">
+                <p className="text-lg md:text-xl text-ink-muted/95 leading-[1.8] font-light text-balance">
                   I design <span className="text-ink font-medium">end-to-end learning solutions</span>. By blending <span className="text-accent font-medium">adult learning theories</span> with <span className="text-ink font-medium">premium multimedia</span>, I translate complex concepts into intuitive and engaging training programs.
                 </p>
               </div>
@@ -529,7 +604,7 @@ export default function App() {
                   href="https://www.linkedin.com/in/udaypatel2790" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="h-11 w-11 shrink-0 md:w-auto md:h-auto md:p-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center group shadow-paper"
+                  className="h-11 w-11 shrink-0 md:w-auto md:h-auto md:p-3.5 bg-white text-ink-muted border border-stone-200/80 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300/80 transition-all flex items-center justify-center group shadow-paper"
                   title="LinkedIn Profile"
                   aria-label="LinkedIn Profile"
                 >
@@ -541,7 +616,7 @@ export default function App() {
                 </a>
                 <a 
                   href="mailto:upatel2790@gmail.com" 
-                  className="h-11 w-11 shrink-0 md:w-auto md:h-auto md:p-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center group shadow-paper"
+                  className="h-11 w-11 shrink-0 md:w-auto md:h-auto md:p-3.5 bg-white text-ink-muted border border-stone-200/80 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300/80 transition-all flex items-center justify-center group shadow-paper"
                   title="Email Me"
                   aria-label="Email Me"
                 >
@@ -550,7 +625,7 @@ export default function App() {
                 <a 
                   href="/Uday_Resume.pdf" 
                   download="Uday_Patel_Resume.pdf"
-                  className="h-11 w-11 shrink-0 md:w-auto md:h-auto md:px-6 md:py-3.5 bg-white text-ink-muted border border-stone-200 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300 transition-all flex items-center justify-center gap-2 font-bold group shadow-paper"
+                  className="h-11 w-11 shrink-0 md:w-auto md:h-auto md:px-6 md:py-3.5 bg-white text-ink-muted border border-stone-200/80 rounded-full hover:bg-cream-200 hover:text-ink hover:border-stone-300/80 transition-all flex items-center justify-center gap-2 font-bold group shadow-paper"
                   title="Download Resume"
                   aria-label="Download Resume"
                 >
@@ -563,7 +638,7 @@ export default function App() {
 
           {/* Right Portrait Block */}
           <FadeInSection delay={300} className="flex-1 flex justify-center md:justify-end w-full max-w-[280px] sm:max-w-[320px] md:max-w-md">
-            <div className="relative aspect-square w-full rounded-full border border-stone-200 p-2 bg-white shadow-paper-lg group">
+                <div className="relative aspect-square w-full rounded-full border border-stone-200/80 p-2 bg-white shadow-paper group">
               <img 
                 src="/profile.jpg" 
                 alt="Uday Patel"
@@ -601,7 +676,7 @@ export default function App() {
             <div className="max-w-6xl w-full mx-auto px-6 mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="text-left w-full">
                 <h2 className="font-serif text-3xl md:text-5xl font-bold text-ink mb-4 tracking-tight text-left">Learning experiences</h2>
-                <p className="text-ink-light max-w-2xl text-base md:text-lg font-medium text-left">A curated selection of interactive modules, videos, and design architecture.</p>
+                <p className="text-ink-light/90 max-w-2xl text-base md:text-lg leading-relaxed font-medium text-left">A curated selection of interactive modules, videos, and design architecture.</p>
                 {visibleProjects.some((item) => item.type === 'course') && (
                   <p
                     role="note"
@@ -620,7 +695,7 @@ export default function App() {
                       className={`px-4 py-2 rounded-full text-sm font-semibold transition-all border ${
                         projectFilter === f.id
                           ? 'bg-accent text-white border-accent shadow-paper'
-                          : 'bg-white text-ink-muted border-stone-200 hover:border-stone-300 hover:bg-cream-50'
+                          : 'bg-white text-ink-muted border-stone-200/80 hover:border-stone-300/80 hover:bg-cream-50'
                       }`}
                     >
                       {f.label}
@@ -633,15 +708,15 @@ export default function App() {
               {showProjectScroll && (
                 <div className="flex items-center gap-3 mt-2 md:mt-0">
                   <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
-                    <button onClick={scrollLeft} className="p-3 rounded-full bg-white border border-stone-200 hover:bg-cream-50 hover:border-stone-300 text-ink transition-all shadow-paper">
+                    <button onClick={scrollLeft} className="p-3 rounded-full bg-white border border-stone-200/80 hover:bg-cream-50 hover:border-stone-300/80 text-ink transition-all shadow-paper">
                       <ChevronLeft size={24} />
                     </button>
-                    <button onClick={scrollRight} className="p-3 rounded-full bg-white border border-stone-200 hover:bg-cream-50 hover:border-stone-300 text-ink transition-all shadow-paper">
+                    <button onClick={scrollRight} className="p-3 rounded-full bg-white border border-stone-200/80 hover:bg-cream-50 hover:border-stone-300/80 text-ink transition-all shadow-paper">
                       <ChevronRight size={24} />
                     </button>
                   </div>
                   <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-ink-light text-sm font-medium">
-                    <MoveHorizontal size={16} className="animate-pulse text-accent" /> Swipe
+                    <MoveHorizontal size={16} className="animate-pulse text-accent/70" /> Swipe
                   </div>
                 </div>
               )}
@@ -657,7 +732,7 @@ export default function App() {
               <FadeInSection key={item.id} delay={index * 80} className="w-[min(72vw,17.5rem)] md:w-[24rem] lg:w-[28rem] shrink-0 snap-center flex flex-col group cursor-pointer">
                 <div 
                   onClick={() => openProject(item)}
-                  className="flex flex-col h-full bg-white border border-stone-200 rounded-2xl md:rounded-3xl p-4 md:p-6 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-stone-300 hover:shadow-paper-hover motion-reduce:hover:translate-y-0"
+                  className="flex flex-col h-full bg-white border border-stone-200/80 rounded-2xl md:rounded-3xl p-4 md:p-6 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-stone-300/80 hover:shadow-paper-hover motion-reduce:hover:translate-y-0"
                 >
                   {/* Image Container */}
                   <div className="w-full aspect-[16/9] relative rounded-xl md:rounded-2xl overflow-hidden bg-stone-100 mb-3 md:mb-4 border border-stone-200">
@@ -709,25 +784,25 @@ export default function App() {
         <section id="casestudies" className="py-14 md:py-24 w-full relative z-10 bg-cream-100">
           <div className="max-w-6xl mx-auto px-6">
           <FadeInSection delay={0}>
-            <div className="mb-8 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="text-left w-full">
                 <h2 className="font-serif text-3xl md:text-5xl font-bold text-ink mb-4 tracking-tight">Design stories</h2>
-                <p className="text-ink-light max-w-2xl text-base md:text-lg font-medium">Deep dives into learning strategy, problem solving, and business impact.</p>
+                <p className="text-ink-light/90 max-w-2xl text-base md:text-lg leading-relaxed font-medium">Deep dives into learning strategy, problem solving, and business impact.</p>
               </div>
               
               {/* Responsive Navigation Arrows / Swipe Indicator */}
               {showCaseStudyScroll && (
                 <div className="flex items-center gap-3 mt-2 md:mt-0">
                   <div className="hidden [@media(pointer:fine)]:flex items-center gap-2">
-                    <button onClick={scrollCaseStudyLeft} className="p-3 rounded-full bg-white border border-stone-200 hover:bg-cream-50 hover:border-stone-300 text-ink transition-all shadow-paper">
+                    <button onClick={scrollCaseStudyLeft} className="p-3 rounded-full bg-white border border-stone-200/80 hover:bg-cream-50 hover:border-stone-300/80 text-ink transition-all shadow-paper">
                       <ChevronLeft size={24} />
                     </button>
-                    <button onClick={scrollCaseStudyRight} className="p-3 rounded-full bg-white border border-stone-200 hover:bg-cream-50 hover:border-stone-300 text-ink transition-all shadow-paper">
+                    <button onClick={scrollCaseStudyRight} className="p-3 rounded-full bg-white border border-stone-200/80 hover:bg-cream-50 hover:border-stone-300/80 text-ink transition-all shadow-paper">
                       <ChevronRight size={24} />
                     </button>
                   </div>
                   <div className="flex [@media(pointer:fine)]:hidden items-center gap-2 text-ink-light text-sm font-medium">
-                    <MoveHorizontal size={16} className="animate-pulse text-accent" /> Swipe
+                    <MoveHorizontal size={16} className="animate-pulse text-accent/70" /> Swipe
                   </div>
                 </div>
               )}
@@ -744,7 +819,7 @@ export default function App() {
               <div key={study.id} className="w-[min(72vw,16.5rem)] md:w-[20rem] lg:w-[22rem] shrink-0 snap-center">
                 <div 
                   onClick={() => openCaseStudy(study)}
-                  className="group relative flex flex-col h-full bg-white border border-stone-200 rounded-2xl md:rounded-[2rem] overflow-hidden cursor-pointer transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-stone-300 hover:shadow-paper-hover aspect-[3/4] md:aspect-[4/5] md:min-h-[400px] motion-reduce:hover:translate-y-0"
+                  className="group relative flex flex-col h-full bg-white border border-stone-200/80 rounded-2xl md:rounded-[2rem] overflow-hidden cursor-pointer transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-stone-300/80 hover:shadow-paper-hover aspect-[3/4] md:aspect-[4/5] md:min-h-[400px] motion-reduce:hover:translate-y-0"
                 >
                   <img 
                     src={study.thumbnail} 
@@ -757,7 +832,7 @@ export default function App() {
 
                   <div className="relative z-10 flex flex-col justify-end h-full p-5 md:p-8">
                     <h3 className="text-lg md:text-2xl font-serif font-bold text-white mb-1.5 md:mb-2 leading-tight group-hover:text-accent-light transition-colors">{study.title}</h3>
-                    <p className="text-stone-200 text-xs md:text-sm font-medium leading-relaxed line-clamp-2 md:line-clamp-3">{study.tagline}</p>
+                    <p className="text-stone-200/95 text-xs md:text-sm font-medium leading-[1.7] line-clamp-2 md:line-clamp-3">{study.tagline}</p>
                     
                     <div className="mt-4 md:mt-6 flex items-center text-[10px] md:text-xs font-bold uppercase tracking-wider text-accent-light group-hover:text-white transition-colors">
                       Read Case Study <ArrowRight size={14} className="ml-2 group-hover:translate-x-1 transition-transform" />
@@ -791,23 +866,23 @@ export default function App() {
           <FadeInSection delay={0}>
             <div className="mb-8 md:mb-12 text-center md:text-left">
               <h2 className="font-serif text-3xl md:text-5xl font-bold text-ink mb-4 tracking-tight">Capabilities</h2>
-              <p className="text-ink-light max-w-2xl text-base md:text-lg font-medium">The software, methodologies, and tools I use to build experiences.</p>
+              <p className="text-ink-light/90 max-w-2xl text-base md:text-lg leading-relaxed font-medium">The software, methodologies, and tools I use to build experiences.</p>
             </div>
           </FadeInSection>
           
           <FadeInSection delay={200}>
-            <div className="flex flex-col lg:flex-row w-full bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-paper-lg min-h-0 md:min-h-[400px]">
+            <div className="flex flex-col lg:flex-row w-full bg-white border border-stone-200/80 rounded-3xl overflow-hidden shadow-paper min-h-0 md:min-h-[400px]">
               
               {/* Left Column: Sidebar Tabs */}
-              <div className="w-full lg:w-[380px] shrink-0 bg-cream-50 border-b lg:border-b-0 lg:border-r border-stone-200 p-4 lg:p-6 flex flex-row lg:flex-col lg:justify-center gap-2 overflow-x-auto hide-scrollbar snap-x relative z-20">
+              <div className="w-full lg:w-[380px] shrink-0 bg-cream-50 border-b lg:border-b-0 lg:border-r border-stone-200/80 p-4 lg:p-6 flex flex-row lg:flex-col lg:justify-center gap-2 overflow-x-auto hide-scrollbar snap-x relative z-20">
                 {skills.map((skill, idx) => (
                   <button 
                     key={idx}
                     onClick={() => setActiveSkillTab(idx)}
                     className={`w-full flex items-center gap-3 p-3 lg:p-4 rounded-xl transition-[background-color,border-color,box-shadow,color] duration-300 snap-start whitespace-nowrap text-left border focus:outline-none ${
                       activeSkillTab === idx 
-                      ? 'bg-accent-muted border-accent/30 shadow-paper' 
-                      : 'border-transparent hover:bg-white hover:border-stone-200'
+                      ? 'bg-accent-muted border-accent/20'
+                      : 'border-transparent hover:bg-white hover:border-stone-200/80'
                     }`}
                   >
                     <div className={`transition-colors duration-300 ${activeSkillTab === idx ? 'text-accent' : 'text-stone-400'}`}>
@@ -821,17 +896,36 @@ export default function App() {
               </div>
 
               {/* Right Column: Active Content Window */}
-              <div className="w-full flex-1 p-5 md:p-8 lg:p-12 flex flex-col justify-center relative overflow-hidden bg-cream-50/50">
+              <div
+                className="capability-spotlight w-full flex-1 p-5 md:p-8 lg:p-12 flex flex-col justify-center relative overflow-hidden bg-cream-50/50"
+                style={{
+                  '--spotlight-x': `${capabilitySpotlight.x}%`,
+                  '--spotlight-y': `${capabilitySpotlight.y}%`,
+                  '--spotlight-opacity': capabilitySpotlight.visible ? 1 : 0,
+                }}
+                onMouseMove={(e) => {
+                  if (!window.matchMedia('(pointer:fine)').matches) return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const x = ((e.clientX - rect.left) / rect.width) * 100;
+                  const y = ((e.clientY - rect.top) / rect.height) * 100;
+                  setCapabilitySpotlight({ x, y, visible: true });
+                }}
+                onMouseLeave={() => setCapabilitySpotlight((prev) => ({ ...prev, visible: false }))}
+              >
                 
                 {/* Decorative background glow for the active window */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full pointer-events-none"></div>
                 
                 {/* Two-column structural list */}
-                <div key={activeSkillTab} className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-10 relative z-10 animate-skill-fade motion-reduce:animate-none">
+                <div key={activeSkillTab} className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 relative z-10 animate-skill-fade motion-reduce:animate-none">
                   {skills[activeSkillTab].items.map((item, i) => (
-                    <div key={i} className="flex items-start gap-3.5 group">
-                      <div className="mt-2 w-1.5 h-1.5 rounded-full bg-accent opacity-80 shrink-0 group-hover:scale-150 transition-[transform] duration-300 motion-reduce:group-hover:scale-100"></div>
-                      <span className="text-ink-muted font-medium text-[14px] lg:text-[15px] leading-relaxed group-hover:text-ink transition-colors">
+                    <div
+                      key={i}
+                      className="capability-card group rounded-xl px-1 py-1.5 transition-colors duration-300 motion-reduce:transition-none"
+                      onMouseMove={handleCapabilityTilt}
+                      onMouseLeave={resetCapabilityTilt}
+                    >
+                      <span className="text-ink-muted/95 font-semibold text-[14px] lg:text-[15px] leading-[1.75] group-hover:text-ink transition-colors">
                         {item}
                       </span>
                     </div>
@@ -967,7 +1061,7 @@ export default function App() {
                         <Users size={18} />
                       </div>
                       <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">The Audience</h3>
-                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.audience}</p>
+                      <p className="text-ink-muted/95 leading-[1.85] text-[1.05rem] whitespace-pre-line">{selectedCaseStudy.caseStudy.audience}</p>
                     </div>
                   )}
 
@@ -978,7 +1072,7 @@ export default function App() {
                         <Target size={18} />
                       </div>
                       <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">The Challenge</h3>
-                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.challenge}</p>
+                      <p className="text-ink-muted/95 leading-[1.85] text-[1.05rem] whitespace-pre-line">{selectedCaseStudy.caseStudy.challenge}</p>
                     </div>
                   )}
 
@@ -989,7 +1083,7 @@ export default function App() {
                         <Lightbulb size={18} />
                       </div>
                       <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">The Solution</h3>
-                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.solution}</p>
+                      <p className="text-ink-muted/95 leading-[1.85] text-[1.05rem] whitespace-pre-line">{selectedCaseStudy.caseStudy.solution}</p>
                     </div>
                   )}
 
@@ -1000,7 +1094,7 @@ export default function App() {
                         <TrendingUp size={18} />
                       </div>
                       <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">The Impact</h3>
-                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">{selectedCaseStudy.caseStudy.impact}</p>
+                      <p className="text-ink-muted/95 leading-[1.85] text-[1.05rem] whitespace-pre-line">{selectedCaseStudy.caseStudy.impact}</p>
                     </div>
                   )}
 
@@ -1013,7 +1107,7 @@ export default function App() {
                       <h3 className="text-xl font-bold text-ink mb-3 tracking-tight">
                         {selectedCaseStudy.caseStudy.extraSection.heading}
                       </h3>
-                      <p className="text-ink-muted leading-relaxed text-lg whitespace-pre-line">
+                      <p className="text-ink-muted/95 leading-[1.85] text-[1.05rem] whitespace-pre-line">
                         {selectedCaseStudy.caseStudy.extraSection.content}
                       </p>
                     </div>

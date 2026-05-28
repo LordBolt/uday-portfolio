@@ -88,5 +88,87 @@
 @media (prefers-reduced-motion: reduce) {
   .bg-hero-blob {
     animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Dynamic hero blob drift */
+.bg-hero-blob {
+  transition: transform 240ms ease-out;
+  will-change: transform;
+  opacity: 0.42;
+  filter: saturate(0.95);
+}
+
+.bg-hero-blob-1 {
+  animation: heroBlobFloatA 28s ease-in-out infinite;
+}
+
+.bg-hero-blob-2 {
+  animation: heroBlobFloatB 34s ease-in-out infinite;
+}
+
+.bg-hero-blob-3 {
+  animation: heroBlobFloatC 24s ease-in-out infinite;
+}
+
+@keyframes heroBlobFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0.3rem, -0.2rem, 0); }
+}
+
+@keyframes heroBlobFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-0.35rem, 0.25rem, 0); }
+}
+
+@keyframes heroBlobFloatC {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0.2rem, -0.3rem, 0); }
+}
+
+/* Capability spotlight follows pointer on desktop */
+.capability-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgba(196, 92, 62, 0.14) 0%,
+    rgba(196, 92, 62, 0.06) 30%,
+    transparent 60%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 200ms ease-out;
+  pointer-events: none;
+}
+
+/* Desktop-only 3D tilt cards for capabilities */
+.capability-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .capability-card {
+    transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  }
+
+  .capability-card:hover {
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .bg-hero-blob-1,
+  .bg-hero-blob-2,
+  .bg-hero-blob-3 {
+    animation: none;
+  }
+
+  .capability-card,
+  .capability-card:hover {
+    transform: none;
+    box-shadow: none;
   }
 }
